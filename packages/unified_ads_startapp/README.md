@@ -24,7 +24,7 @@ Adding this package links **only** the Start.io SDK into your app.
 
 | | Android | iOS |
 |---|---|---|
-| SDK | `com.startapp:inapp-sdk:5.4.0` | `StartAppSDK` 4.15.0 |
+| SDK | `com.startapp:inapp-sdk:5.5.2` | `StartAppSDK` 4.15.0 |
 | Minimum | API 23 per AAR (package: 24) | iOS 11 (package: 13) |
 | Distribution | Gradle (Maven Central) | Swift Package Manager (`StartApp-SDK/StartAppSDK-SwiftPackage`, product `StartApp`) |
 

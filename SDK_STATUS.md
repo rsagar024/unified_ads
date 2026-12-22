@@ -6,6 +6,9 @@
 > **Re-verified 2026-10-28 (1.1.0):** every network's Android and iOS integration guide, Maven metadata and Swift
 > package releases; iOS names checked against the shipped `.swiftinterface` / headers of UnityAds 4.21.0, LevelPlay
 > 9.7.0, InMobiSDK 11.5.0, StartApp 4.15.0 and FBAudienceNetwork 6.22.1 (see §3.8).
+> **Re-verified 2026-12-22 (1.2.0):** latest stable versions from Maven Central / Google Maven metadata and each Swift
+> package's GitHub tags; Android adapters compiled and unit-tested against the new pins (AGP 9.5.3, Kotlin 2.5.0,
+> Gradle 9.9.4). iOS not compiled in this pass (see §3.9).
 > **Method:** official vendor sources only: vendor docs and release notes, Maven Central `maven-metadata.xml`,
 > CocoaPods trunk API (version research, 1.0.x), vendor GitHub repositories. Where vendor sources conflicted, the conflict is recorded.
 > **Legend:** ✅ verified · ✗ not supported · ⚠ unverified / best understanding (must be confirmed when the
@@ -19,14 +22,14 @@
 
 | Network | Android artifact (latest stable) | iOS SDK (latest stable) | SwiftPM package (used since 1.1.0) | Min Android API | Min iOS | B | I | R | RI | App Open | Status | **Decision** |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| AdMob | **GMA Next-Gen** `com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk:1.6.0` (Phase 7 moved from `play-services-ads:25.5.0`; 1.6.0 since 1.1.0) | `GoogleMobileAds` 13.11.0 | ✅ `googleads/swift-package-manager-google-mobile-ads` | **24** | 13 | ✅ | ✅ | ✅ | ✅ | ✅ | Active. Legacy Android SDK in maintenance mode, so the adapter moved to Next-Gen (see §2.1) | **Full adapter** (all 5 formats) |
+| AdMob | **GMA Next-Gen** `com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk:1.7.0` (Phase 7 moved from `play-services-ads:25.5.0`; 1.7.0 since 1.2.0) | `GoogleMobileAds` 13.13.0 | ✅ `googleads/swift-package-manager-google-mobile-ads` | **24** | 13 | ✅ | ✅ | ✅ | ✅ | ✅ | Active. Legacy Android SDK in maintenance mode, so the adapter moved to Next-Gen (see §2.1) | **Full adapter** (all 5 formats) |
 | Google UMP (consent) | `com.google.android.ump:user-messaging-platform:4.0.0` | `GoogleUserMessagingPlatform` 3.1.0 | ✅ `googleads/swift-package-manager-google-user-messaging-platform` | 23 | ⚠ | n/a | n/a | n/a | n/a | n/a | Active | Used by the AdMob adapter's `ConsentProvider` |
-| Unity Ads | `com.unity3d.ads:unity-ads:4.21.0` | `UnityAds` 4.21.0 | ✅ `Unity-Technologies/Unity-Ads-Swift-Package` | ≤ 23 | 13 | ✅ | ✅ | ✅ | ✗ | ✗ | Active. Static API deprecated (4.19), scheduled for removal in 5.0.0 (not released as of 2026-10-28) | **Full adapter** (instance APIs) |
-| ironSource / Unity LevelPlay | `com.unity3d.ads-mediation:mediation-sdk:9.7.0` | `IronSourceSDK` 9.7.0 (SPM 9.7.0) | ✅ `ironsource-mobile/LevelPlay-Swift-Package` (product `UnityMediationSDK`) | ≤ 23 | 12 | ✅ | ✅ | ✅ | ✗⚠ | ✗⚠ | Active. Renamed to LevelPlay; 9.0 removed all `IronSource.*` APIs | **Full adapter** (LevelPlay 9.x APIs) |
-| AppLovin MAX | `com.applovin:applovin-sdk:13.6.4` | `AppLovinSDK` 13.6.4 | ✅ `AppLovin/AppLovin-MAX-Swift-Package` | **24** | 12 | ✅ | ✅ | ✅ | ✗⚠ | ✅ | Active. COPPA support removed in 13.0 | **Full adapter** (+ app open, Phase 7) |
-| Facebook Audience Network (branded Meta) | `com.facebook.android:audience-network-sdk:6.22.0` | `FBAudienceNetwork` 6.22.1 | ✅ `facebook/FBAudienceNetwork` | 21 (Meta changelog; AAR manifest says 14) | 15 (6.22) | ✅ | ✅ | ✅ | (✅) | ✗ | **Bidding-only since 2021.** Direct load serves test ads only; production fill needs mediation bidding | **Full adapter** (owner request, 2026-10-07; was a stub) |
-| Start.io (StartApp) | `com.startapp:inapp-sdk:5.4.0` | `StartAppSDK` 4.15.0 | ✅ `StartApp-SDK/StartAppSDK-SwiftPackage` (product `StartApp`) | 23 (AAR manifest) | 11 (`Package.swift`) | ✅ | ✅ | ✅ | ✗ | ✗ (splash only) | Active. Rebranded, but artifacts keep the StartApp names | **Full adapter** |
-| InMobi | `com.inmobi.monetization:inmobi-ads-kotlin:11.5.1` | `InMobiSDK` 11.5.0 | ✅ `InMobi/InMobiSDK-Swift-Package` | 21 | 12 | ✅ | ✅ | ✅ | ✗ | ✗ | Active. Java artifact `inmobi-ads` abandoned at 10.1.4 | **Full adapter** |
+| Unity Ads | `com.unity3d.ads:unity-ads:4.22.0` | `UnityAds` 4.22.0 | ✅ `Unity-Technologies/Unity-Ads-Swift-Package` | ≤ 23 | 13 | ✅ | ✅ | ✅ | ✗ | ✗ | Active. Static API deprecated (4.19), scheduled for removal in 5.0.0 (not released as of 2026-10-28) | **Full adapter** (instance APIs) |
+| ironSource / Unity LevelPlay | `com.unity3d.ads-mediation:mediation-sdk:9.8.0` | `IronSourceSDK` 9.8.0 (SPM 9.8.0) | ✅ `ironsource-mobile/LevelPlay-Swift-Package` (product `UnityMediationSDK`) | ≤ 23 | 12 | ✅ | ✅ | ✅ | ✗⚠ | ✗⚠ | Active. Renamed to LevelPlay; 9.0 removed all `IronSource.*` APIs | **Full adapter** (LevelPlay 9.x APIs) |
+| AppLovin MAX | `com.applovin:applovin-sdk:13.7.1` | `AppLovinSDK` 13.7.1 | ✅ `AppLovin/AppLovin-MAX-Swift-Package` | **24** | 12 | ✅ | ✅ | ✅ | ✗⚠ | ✅ | Active. COPPA support removed in 13.0 | **Full adapter** (+ app open, Phase 7) |
+| Facebook Audience Network (branded Meta) | `com.facebook.android:audience-network-sdk:6.22.1` | `FBAudienceNetwork` 6.22.1 | ✅ `meta/FBAudienceNetwork` (moved from `facebook/`; GitHub redirects) | 21 (Meta changelog; AAR manifest says 14) | 15 (6.22) | ✅ | ✅ | ✅ | (✅) | ✗ | **Bidding-only since 2021.** Direct load serves test ads only; production fill needs mediation bidding | **Full adapter** (owner request, 2026-10-07; was a stub) |
+| Start.io (StartApp) | `com.startapp:inapp-sdk:5.5.2` | `StartAppSDK` 4.15.0 | ✅ `StartApp-SDK/StartAppSDK-SwiftPackage` (product `StartApp`) | 23 (AAR manifest) | 11 (`Package.swift`) | ✅ | ✅ | ✅ | ✗ | ✗ (splash only) | Active. Rebranded, but artifacts keep the StartApp names | **Full adapter** |
+| InMobi | `com.inmobi.monetization:inmobi-ads-kotlin:11.6.0` | `InMobiSDK` 11.6.0 | ✅ `InMobi/InMobiSDK-Swift-Package` | 21 | 12 | ✅ | ✅ | ✅ | ✗ | ✗ | Active. Java artifact `inmobi-ads` abandoned at 10.1.4 | **Full adapter** |
 
 **Plugin-wide consequences**
 - **Android minSdk = 24.** GMA Next-Gen and AppLovin MAX 13.6.3+ both require it. This supersedes the
@@ -36,10 +39,10 @@
   The app sets it on the Runner target in Xcode.
 - **Xcode floor:** AdMob iOS release notes for 13.4.0 say "minimum supported Xcode version 26.2", but the
   quick-start still says 16.0. Unity Ads needs Xcode 26.0.1+. ⚠ CI is planned for Xcode 26.2+ until verified.
-- **Kotlin:** GMA Next-Gen needs Kotlin 1.9+ and InMobi 11.1+ needs Kotlin 2.x. Our toolchain uses Kotlin 2.3.20 ✅.
+- **Kotlin:** GMA Next-Gen needs Kotlin 1.9+ and InMobi 11.1+ needs Kotlin 2.x. Our toolchain uses Kotlin 2.5.0 (since 1.2.0; 2.3.20 before) ✅.
 - **SwiftPM (1.1.0, verified 2026-10-12):** every vendor ships an official Swift package, so every adapter is
-  **SPM-only** and pins it exactly in its own `Package.swift`: AdMob 13.11.0 + UMP 3.1.0, Unity Ads 4.21.0, LevelPlay
-  9.7.0, MAX 13.6.4, FAN 6.22.1, Start.io 4.15.0, InMobi 11.5.0 (pins as of 1.1.0). (In 1.0.x, Start.io, InMobi and
+  **SPM-only** and pins it exactly in its own `Package.swift`: AdMob 13.13.0 + UMP 3.1.0, Unity Ads 4.22.0, LevelPlay
+  9.8.0, MAX 13.7.1, FAN 6.22.1, Start.io 4.15.0, InMobi 11.6.0 (pins as of 1.2.0; see §3.9). (In 1.0.x, Start.io, InMobi and
   Unity Ads were CocoaPods-only.) InMobi and LevelPlay require `-ObjC` (both vendors' guides; their own Swift packages
   can't set it). The inmobi and ironsource manifests pass it (⚠ to be confirmed by CI) and the docs tell apps to add it
   to the Runner target too. InMobi also needs `libz`, `libsqlite3.0` and `WebKit` (linked by its manifest since 1.1.0).
@@ -511,3 +514,25 @@ tests and Android opt-in checks re-run. iOS still compiles only in CI.
 Still ⚠ until a CI compile: LevelPlay `large()` / `leaderBoard()` / `createAdaptive(withWidth:)` (importer-derived from the
 9.7.0 headers), Start.io `initialize(withAppID:completion:)` (importer-derived), the unit of Start.io's iOS consent
 timestamp, where MAX's dashboard creates App Open units, and InMobi's dashboard test-mode labels.
+
+### 3.9 Re-verification for 1.2.0 (2026-12-22)
+Latest stable versions came from Maven Central / Google Maven `maven-metadata.xml` and each Swift package's GitHub
+tags; pre-releases (AGP 9.7.0-alpha01, Kotlin 2.5.20-Beta1, coroutines 1.12.0-rc01) are ignored. For each bump the
+vendor release notes were read where available. The old and new Android AARs were diffed (manifest, minSdk, POM, consumer
+rules, `javap -public` of every class our Kotlin imports), and so were the iOS xcframework headers. All seven Android
+adapters compile and pass their Kotlin unit tests on AGP 9.5.3, Kotlin 2.5.0 and Gradle 9.9.4, and the Android opt-in
+check (admob, unity, inmobi) passes. **iOS was not compiled in this pass** (Windows host).
+
+| Network | Pin change | Our code affected | Notes |
+|---|---|---|---|
+| AdMob | Android Next-Gen 1.6.0 → **1.7.0**; iOS 13.11.0 → **13.13.0**; UMP unchanged (4.0.0 / 3.1.0) | No API break | **Coarse location is collected by default** when the app holds `ACCESS_COARSE_LOCATION` (Android 1.7.0) / from iOS 13.12.0. Opt-out: Android `RequestConfiguration.Builder().setCoarseLocationCollectionEnabled(false)`, iOS `MobileAds.shared.requestConfiguration.coarseLocationCollectionEnabled = false` ([Android](https://developers.google.com/admob/android/next-gen/targeting), [iOS](https://developers.google.com/admob/ios/targeting)). iOS 13.12 deprecates `paidEventHandler` / `adWillDismissFullScreenContent:` (unused). ⚠ The 13.12.0+ `Package.swift` links `MarketplaceKit` (iOS 17.4+); googleads/swift-package-manager-google-mobile-ads#168 reports a launch crash below iOS 17.4 when linked through a dynamic framework, fixed on `main` but not in a tag yet. **Launch-test on an iOS < 17.4 simulator before release.** |
+| AppLovin MAX | 13.6.4 → **13.7.1** (both) | No | Banner/MREC refresh recovery; Helix adapter detection. All imported classes' signatures identical; iOS headers byte-identical; minSdk 24. Docs-site changelog 404; GitHub releases read. |
+| Unity Ads | 4.21.0 → **4.22.0** (both) | No | Android: smaller with R8, `InitializationConfiguration` gains a `Context` (the Builder we use only gains `withContext()`). iOS: crash fix. Later versions ship SPM-only. Transitive `coherencelib` range moved to [0.3.0,0.4.0). |
+| LevelPlay | 9.7.0 → **9.8.0** (both) | No | Android ships narrower R8 keep rules; Ad Quality ≥ 9.12.0. Only obfuscated internals changed. ⚠ `MetaBidding.kt` finds Meta classes by reflection: smoke-test a minified build with the Meta bidding adapter. |
+| Facebook (Meta) | Android 6.22.0 → **6.22.1**; iOS 6.22.1 unchanged; SPM URL now **`github.com/meta/FBAudienceNetwork`** | No | "Improved reliability, ad rendering, and performance." No signature changes. |
+| Start.io | Android 5.4.0 → **5.5.2**; iOS 4.15.0 unchanged | No | ⚠ **No vendor release notes found** (support.start.io 403); verified only from the AAR diff: `Ad.isTiedToAdm()` removed (unused), manifest adds an optional `android.hardware.wifi` feature, consumer rules moved from `-keep class com.startapp.**` to `-keepnames`. New deprecation warnings at compile time: `Mrec(Context, AdPreferences, BannerListener)`, `InitParams.setReturnAdsEnabled`, `StartAppSDK.disableSplash`, `isReady`. |
+| InMobi | Android 11.5.1 → **11.6.0**; iOS 11.5.0 → **11.6.0** | No | New in-app browser, OMSDK 1.6.10; no API, min-OS or manifest change. |
+| Toolchain | AGP 9.0.1 → **9.5.3**, Kotlin 2.3.20 → **2.5.0**, Gradle (example) 9.1.0 → **9.9.4** | Build files | The CROSS-06 `defaultConfig.targetSdk` (removed for libraries in AGP 9) and the CROSS-05 `dependencyVerification {}` block (not Gradle DSL) broke every adapter script; replaced by `lint`/`testOptions` `targetSdk = 36` and removed. KGP 2.5.0 is tested up to AGP 9.4.1 / Gradle 9.8.1 ([compatibility](https://kotlinlang.org/docs/gradle-configure-project.html)); the newer versions build here without errors. |
+
+Still ⚠ for 1.2.0: the iOS compile of all adapters, the GMA iOS < 17.4 launch test, and R8 release smoke tests with
+Start.io and LevelPlay + Meta bidding.

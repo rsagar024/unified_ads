@@ -23,7 +23,7 @@ Adding this package links **only** the InMobi SDK into your app.
 
 | | Android | iOS |
 |---|---|---|
-| SDK | `com.inmobi.monetization:inmobi-ads-kotlin:11.5.1` (the Java artifact `inmobi-ads` is abandoned) | `InMobiSDK` 11.5.0 |
+| SDK | `com.inmobi.monetization:inmobi-ads-kotlin:11.6.0` (the Java artifact `inmobi-ads` is abandoned) | `InMobiSDK` 11.6.0 |
 | Minimum | API 21 (package: 24); **Kotlin 2.x, AGP ≥ 8.9.3** | iOS 12, Xcode 15+ (package: 13) |
 | Distribution | Gradle (Maven Central) | Swift Package Manager (`InMobi/InMobiSDK-Swift-Package`, product `InMobiSDK`) |
 

@@ -906,7 +906,7 @@ dex and no merged manifest entries. R8 rules travel with each adapter (`consumer
 1. Flutter generates `FlutterGeneratedPluginSwiftPackage`, which adds each plugin's `ios/<plugin>/Package.swift` **only**
    for plugins listed in `.flutter-plugins-dependencies`.
 2. Each adapter's manifest is the only one with its vendor package (exact pin), e.g.
-   `.package(url: "https://github.com/googleads/swift-package-manager-google-mobile-ads", exact: "13.11.0")`.
+   `.package(url: "https://github.com/googleads/swift-package-manager-google-mobile-ads", exact: "13.13.0")`.
 3. Core's `Package.swift` depends only on `FlutterFramework`.
 
 An excluded adapter means no package resolution, no download, no linker input and no linker warnings. Linker flags
@@ -1009,14 +1009,14 @@ re-verified before every adapter release.
 
 | Network | Android artifact | iOS SDK | Swift package | Min Android API | Min iOS | B | I | R | RI | App open | Status |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| AdMob | **GMA Next-Gen** `com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk:1.6.0` | `GoogleMobileAds` 13.11.0 | `googleads/swift-package-manager-google-mobile-ads` | 24 | 13 | ✅ | ✅ | ✅ | ✅ | ✅ | Active; legacy Android SDK in maintenance mode, so the adapter uses Next-Gen |
+| AdMob | **GMA Next-Gen** `com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk:1.7.0` | `GoogleMobileAds` 13.13.0 | `googleads/swift-package-manager-google-mobile-ads` | 24 | 13 | ✅ | ✅ | ✅ | ✅ | ✅ | Active; legacy Android SDK in maintenance mode, so the adapter uses Next-Gen |
 | Google UMP | `com.google.android.ump:user-messaging-platform:4.0.0` | `GoogleUserMessagingPlatform` 3.1.0 | `googleads/swift-package-manager-google-user-messaging-platform` | 23 | — | | | | | | Active (AdMob's `ConsentProvider`) |
-| Unity Ads | `com.unity3d.ads:unity-ads:4.21.0` | `UnityAds` 4.21.0 | `Unity-Technologies/Unity-Ads-Swift-Package` | ≤ 23 | 13 | ✅ | ✅ | ✅ | ✗ | ✗ | Active; static API deprecated (4.19), scheduled for removal in 5.0.0 (not released); adapter uses instance APIs |
-| ironSource / LevelPlay | `com.unity3d.ads-mediation:mediation-sdk:9.7.0` | `IronSourceSDK` 9.7.0 | `ironsource-mobile/LevelPlay-Swift-Package` (product `UnityMediationSDK`) | ≤ 23 | 12 | ✅ | ✅ | ✅ | ✗ | ✗ | Renamed LevelPlay; 9.0 removed all `IronSource.*` APIs; ironSource Ads direct demand sunset 30 Apr 2026 |
-| AppLovin MAX | `com.applovin:applovin-sdk:13.6.4` | `AppLovinSDK` 13.6.4 | `AppLovin/AppLovin-MAX-Swift-Package` | 24 | 12 | ✅ | ✅ | ✅ | ✗ | ✅ | Active; COPPA support removed in 13.0 |
-| Facebook Audience Network | `com.facebook.android:audience-network-sdk:6.22.0` | `FBAudienceNetwork` 6.22.1 | `facebook/FBAudienceNetwork` | 21 | **15** | ✅ | ✅ | ✅ | — | ✗ | **Bidding-only since 2021**; direct load serves test ads only; 6.22 is the last CocoaPods release |
-| Start.io | `com.startapp:inapp-sdk:5.4.0` | `StartAppSDK` 4.15.0 | `StartApp-SDK/StartAppSDK-SwiftPackage` (product `StartApp`) | 23 | 11 | ✅ | ✅ | ✅ | ✗ | ✗ (splash only) | Active; rebranded, artifacts keep the StartApp names |
-| InMobi | `com.inmobi.monetization:inmobi-ads-kotlin:11.5.1` | `InMobiSDK` 11.5.0 | `InMobi/InMobiSDK-Swift-Package` | 21 | 12 | ✅ | ✅ | ✅ | ✗ | ✗ | Active; Java artifact `inmobi-ads` abandoned at 10.1.4 |
+| Unity Ads | `com.unity3d.ads:unity-ads:4.22.0` | `UnityAds` 4.22.0 | `Unity-Technologies/Unity-Ads-Swift-Package` | ≤ 23 | 13 | ✅ | ✅ | ✅ | ✗ | ✗ | Active; static API deprecated (4.19), scheduled for removal in 5.0.0 (not released); adapter uses instance APIs |
+| ironSource / LevelPlay | `com.unity3d.ads-mediation:mediation-sdk:9.8.0` | `IronSourceSDK` 9.8.0 | `ironsource-mobile/LevelPlay-Swift-Package` (product `UnityMediationSDK`) | ≤ 23 | 12 | ✅ | ✅ | ✅ | ✗ | ✗ | Renamed LevelPlay; 9.0 removed all `IronSource.*` APIs; ironSource Ads direct demand sunset 30 Apr 2026 |
+| AppLovin MAX | `com.applovin:applovin-sdk:13.7.1` | `AppLovinSDK` 13.7.1 | `AppLovin/AppLovin-MAX-Swift-Package` | 24 | 12 | ✅ | ✅ | ✅ | ✗ | ✅ | Active; COPPA support removed in 13.0 |
+| Facebook Audience Network | `com.facebook.android:audience-network-sdk:6.22.1` | `FBAudienceNetwork` 6.22.1 | `meta/FBAudienceNetwork` | 21 | **15** | ✅ | ✅ | ✅ | — | ✗ | **Bidding-only since 2021**; direct load serves test ads only; 6.22 is the last CocoaPods release |
+| Start.io | `com.startapp:inapp-sdk:5.5.2` | `StartAppSDK` 4.15.0 | `StartApp-SDK/StartAppSDK-SwiftPackage` (product `StartApp`) | 23 | 11 | ✅ | ✅ | ✅ | ✗ | ✗ (splash only) | Active; rebranded, artifacts keep the StartApp names |
+| InMobi | `com.inmobi.monetization:inmobi-ads-kotlin:11.6.0` | `InMobiSDK` 11.6.0 | `InMobi/InMobiSDK-Swift-Package` | 21 | 12 | ✅ | ✅ | ✅ | ✗ | ✗ | Active; Java artifact `inmobi-ads` abandoned at 10.1.4 |
 
 B/I/R = Banner/Interstitial/Rewarded, RI = Rewarded Interstitial. Package floors are minSdk 24 and iOS 13 (15 with Facebook).
 
@@ -1052,7 +1052,7 @@ On iOS the Meta Swift packages pin Audience Network exactly: Google's (`6.22.000
   initializes first wins, and the other fails silently."* Core reports `configConflict` and skips `unity`.
 - **Consent propagation:** UMP's TCF/GPP strings are read automatically by InMobi (10.7.5+), MAX (12.0+) and LevelPlay
   (7.7+); Unity and Start.io get explicit setters.
-- **Toolchain:** minSdk 24, Kotlin ≥ 2.1 (2.3.20 used), compileSdk ≥ 35 (36 used), AGP 9 + R8 (Unity Ads 4.20+),
+- **Toolchain:** minSdk 24, Kotlin ≥ 2.1 (2.5.0 used), compileSdk ≥ 35 (36 used), AGP 9 + R8 (Unity Ads 4.20+),
   Xcode ≥ 26.2 (AdMob iOS 13.4+).
 - **Unity placements** are bidding-only since 11 Aug 2026.
 - **Re-verified 2026-10-28 (1.1.0)** against every vendor's current Android and iOS guide; the iOS names were checked

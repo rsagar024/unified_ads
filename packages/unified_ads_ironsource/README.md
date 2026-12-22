@@ -22,7 +22,7 @@ and rewarded** ads. Adding this package links **only** the LevelPlay SDK into yo
 
 | | Android | iOS |
 |---|---|---|
-| SDK | `com.unity3d.ads-mediation:mediation-sdk:9.7.0` (+ `play-services-appset` 16.1.0, `play-services-ads-identifier` 18.3.0) | `IronSourceSDK` 9.7.0 |
+| SDK | `com.unity3d.ads-mediation:mediation-sdk:9.8.0` (+ `play-services-appset` 16.1.0, `play-services-ads-identifier` 18.3.0) | `IronSourceSDK` 9.8.0 |
 | Minimum | API 19 (package: 24) | iOS 12 per the vendor (package: 13); Xcode 16+ |
 | Distribution | Gradle (Maven Central) | Swift Package Manager (`ironsource-mobile/LevelPlay-Swift-Package`, product `UnityMediationSDK`) |
 

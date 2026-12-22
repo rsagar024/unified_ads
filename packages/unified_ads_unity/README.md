@@ -23,7 +23,7 @@ Adding this package links **only** the Unity Ads SDK into your app.
 
 | | Android | iOS |
 |---|---|---|
-| SDK | `com.unity3d.ads:unity-ads:4.21.0` | `UnityAds` 4.21.0 |
+| SDK | `com.unity3d.ads:unity-ads:4.22.0` | `UnityAds` 4.22.0 |
 | Minimum | API 19 (package: 24), compileSdk 33+ | iOS 13, Xcode 26.0.1+ |
 | Distribution | Gradle (Maven Central) | Swift Package Manager (`Unity-Technologies/Unity-Ads-Swift-Package`, product `UnityAds`) |
 

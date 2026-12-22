@@ -24,7 +24,7 @@ app open** ads. Adding this package links **only** the AppLovin MAX SDK into you
 
 | | Android | iOS |
 |---|---|---|
-| SDK | `com.applovin:applovin-sdk:13.6.4` | `AppLovinSDK` 13.6.4 |
+| SDK | `com.applovin:applovin-sdk:13.7.1` | `AppLovinSDK` 13.7.1 |
 | Minimum | **API 24** (13.6.3+) | iOS 13 (SDK: 12) |
 | Distribution | Gradle (Maven Central) | Swift Package Manager (`AppLovin/AppLovin-MAX-Swift-Package`, product `AppLovinSDK`) |
 

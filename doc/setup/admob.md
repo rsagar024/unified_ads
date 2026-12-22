@@ -7,8 +7,8 @@ SDKs (pinned, see [`SDK_STATUS.md`](../../SDK_STATUS.md) §2.1):
 
 | Platform | SDK | Consent (UMP) |
 |---|---|---|
-| Android | **GMA Next-Gen** `com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk:1.6.0` | `com.google.android.ump:user-messaging-platform:4.0.0` |
-| iOS | `GoogleMobileAds` 13.11.0 (Swift Package Manager) | `GoogleUserMessagingPlatform` 3.1.0 |
+| Android | **GMA Next-Gen** `com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk:1.7.0` | `com.google.android.ump:user-messaging-platform:4.0.0` |
+| iOS | `GoogleMobileAds` 13.13.0 (Swift Package Manager) | `GoogleUserMessagingPlatform` 3.1.0 |
 
 **Minimums:** Android minSdk **24**, compileSdk 35+, Kotlin 1.9+ (per Google's Next-Gen quick start); iOS **13.0**, Xcode 26.2+ (⚠ per Google's release
 notes; the quick-start page still says 16).
@@ -70,7 +70,7 @@ crashing.
 - Deployment target: **13.0** on the Runner target in Xcode (`IPHONEOS_DEPLOYMENT_TARGET`).
 - **Swift Package Manager only** (since 1.1.0; CocoaPods is not supported, see
   [the migration guide](../migration/1.1.0-swift-package-manager.md)). The adapter's `Package.swift` depends on
-  `googleads/swift-package-manager-google-mobile-ads` (exact 13.11.0, product `GoogleMobileAds`) and
+  `googleads/swift-package-manager-google-mobile-ads` (exact 13.13.0, product `GoogleMobileAds`) and
   `googleads/swift-package-manager-google-user-messaging-platform` (exact 3.1.0, product
   `GoogleUserMessagingPlatform`).
 - Privacy manifest: Google's frameworks ship their own. The adapter declares its `UserDefaults` use (reason `CA92.1`).
@@ -94,6 +94,10 @@ await UnifiedAds.init(config);
 - **Testing UMP:** `AdmobConsentProvider(debugGeography: UmpDebugGeography.eea, testDeviceHashedIds: ['<hash from logcat/Xcode console>'])`.
 - `ConsentState.ccpaOptOut == true` sets `gad_rdp` (restricted data processing) in SharedPreferences / UserDefaults.
 - `ConsentState.coppa == true` sets `AgeRestrictedTreatment.CHILD`. The old tag-for-child-directed API is deprecated.
+- **Coarse location (since 1.2.0):** GMA Next-Gen Android 1.7.0 and iOS 13.12.0+ collect coarse location **by default**
+  when the app has location permission (`ACCESS_COARSE_LOCATION` on Android). `unified_ads_admob` doesn't change this
+  default. If your privacy policy or consent flow doesn't cover it, don't request location permission, or disclose it
+  in your Data safety / App Privacy answers.
 
 ## 5. Config and test mode
 

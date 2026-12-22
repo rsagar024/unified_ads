@@ -22,9 +22,9 @@ Facebook Audience Network (branded Meta Audience Network) adapter for
 
 | | Android | iOS |
 |---|---|---|
-| SDK | `com.facebook.android:audience-network-sdk:6.22.0` | `FBAudienceNetwork` 6.22.1 |
+| SDK | `com.facebook.android:audience-network-sdk:6.22.1` | `FBAudienceNetwork` 6.22.1 |
 | Minimum | minSdk 24 (package) | **iOS 15.0** (higher than the other adapters) |
-| Distribution | Gradle | Swift Package Manager (`github.com/facebook/FBAudienceNetwork`, dynamic xcframework) |
+| Distribution | Gradle | Swift Package Manager (`github.com/meta/FBAudienceNetwork`, dynamic xcframework) |
 
 > **Read this first.** Audience Network has been **bidding-only since 2021**. A direct integration like this one serves
 > **test ads** (test placements `IMG_16_9_APP_INSTALL#<placement id>` or registered test devices), but it is **not
