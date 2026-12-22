@@ -7,7 +7,7 @@
     to 256 characters. `copyWith(extras: ...)` validates too.
   * `AdsLogger.current` can no longer be replaced by assigning a field: use `AdsLogger.setLogger` or
     `UnifiedAds.logger`. The old `AdsLogger.current = ...` setter still compiles but is **deprecated** and is removed in
-    2.0.0. In debug builds the default logger now prints warnings and errors to the console; release builds stay silent.
+    2.0.0. The default logger stays silent.
   * Ad IDs are masked in log output (`ca-a…3712`).
   * `ConsentState` gains optional `signature` and `issuer` fields for tamper-evident consent.
 * `AdNetworkAdapter.events` closes on `dispose` and is re-created on the next init.

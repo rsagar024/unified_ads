@@ -13,8 +13,7 @@
 * **New: `SharedPreferencesFrequencyStore`.** Pass it as `UnifiedAds.init(..., frequencyStore:
   SharedPreferencesFrequencyStore())` to keep frequency caps, pacing and the action counter across app restarts. The
   default store is still in-memory. `shared_preferences` is now a dependency of this package.
-* `UnifiedAds.logger = ...` goes through `AdsLogger.setLogger`. In debug builds the default logger now prints warnings
-  and errors; set `UnifiedAds.logger = AdsLogger.silent` to keep debug builds quiet.
+* `UnifiedAds.logger = ...` goes through `AdsLogger.setLogger`. The default logger stays silent.
 * **Migration:** see `unified_ads_platform_interface` 1.2.0 for the new `AdErrorCode` values and the `AdapterError`
   event, which can break an exhaustive `switch`.
 * Depends on `unified_ads_platform_interface` ^1.2.0 and `yaml` ^3.1.4.
