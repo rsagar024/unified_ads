@@ -82,11 +82,18 @@ class GatherRequest {
     required this.forceForm,
     required this.debugGeography,
     required this.testDeviceHashedIds,
+    this.consentFormOwner,
   });
 
   bool forceForm;
   DebugGeographyMessage? debugGeography;
   List<String> testDeviceHashedIds;
+
+  /// Optional token identifying the app's designated consent-form owner.
+  /// When set, `gather(forceForm: true)` only proceeds if this token matches
+  /// the one stored on the native side, preventing a rogue activity or
+  /// view-controller from triggering the consent form at an unexpected time.
+  String? consentFormOwner;
 }
 
 /// UMP status plus the IAB values UMP stored on the device.

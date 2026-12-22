@@ -30,11 +30,18 @@ enum UmpDebugGeography {
 /// The consent form must be configured in the AdMob console (Privacy &
 /// messaging). [debugGeography] and [testDeviceHashedIds] are for testing
 /// only; the hashed ID is printed by UMP in the device log.
+///
+/// [consentFormOwner] is an optional token that restricts force-form
+/// consent gathering to the app's designated consent UI. When set, only a
+/// `gather(forceForm: true)` call carrying the same token will display the
+/// UMP consent form, preventing a rogue activity or compromised dependency
+/// from phishing the user into granting consent (clickjacking the UMP form).
 class AdmobConsentProvider extends ConsentProvider {
   /// Creates the provider. `hostApi` is for tests.
   const AdmobConsentProvider({
     this.debugGeography,
     this.testDeviceHashedIds = const [],
+    this.consentFormOwner,
     this._hostApi,
   });
 
@@ -43,6 +50,10 @@ class AdmobConsentProvider extends ConsentProvider {
 
   /// Devices on which [debugGeography] applies (testing only).
   final List<String> testDeviceHashedIds;
+
+  /// Optional token restricting force-form consent gathering to the app's
+  /// designated consent UI.
+  final String? consentFormOwner;
 
   final AdmobHostApi? _hostApi;
 
@@ -65,6 +76,7 @@ class AdmobConsentProvider extends ConsentProvider {
             null => null,
           },
           testDeviceHashedIds: testDeviceHashedIds,
+          consentFormOwner: consentFormOwner,
         ),
       );
       return stateFrom(info);
