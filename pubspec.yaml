@@ -25,8 +25,8 @@ dev_dependencies:
   args: ^2.7.0
   flutter_test:
     sdk: flutter
-  melos: ^8.10.0
-  xml: ^7.1.0
+  melos: ^8.11.1
+  xml: ^7.2.0
 
 # Melos >= 7 reads its configuration from here (melos.yaml is no longer used).
 melos:
