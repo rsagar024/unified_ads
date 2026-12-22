@@ -2,14 +2,14 @@ group = "dev.arovyx.plugin.unifiedads.applovin"
 version = "1.0-SNAPSHOT"
 
 buildscript {
-    val kotlinVersion = "2.3.20"
+    val kotlinVersion = "2.5.0"
     repositories {
         google()
         mavenCentral()
     }
 
     dependencies {
-        classpath("com.android.tools.build:gradle:9.0.1")
+        classpath("com.android.tools.build:gradle:9.5.3")
         classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion")
     }
 }
@@ -47,11 +47,17 @@ android {
     defaultConfig {
         // Project-wide minimum (see SDK_STATUS.md).
         minSdk = 24
-        targetSdk = 36
         consumerProguardFiles("consumer-rules.pro")
     }
 
+    // Libraries have no targetSdk of their own (AGP 9); these set it for
+    // lint and instrumented tests only. The app's targetSdk is what ships.
+    lint {
+        targetSdk = 36
+    }
+
     testOptions {
+        targetSdk = 36
         unitTests.all {
             it.testLogging {
                 events("passed", "skipped", "failed")
@@ -69,22 +75,10 @@ kotlin {
 dependencies {
     // The ONLY place the AppLovin MAX SDK is declared: apps that do not depend on
     // unified_ads_applovin never resolve it (see ARCHITECTURE.md section 4.1).
-    implementation("com.applovin:applovin-sdk:13.6.4")
+    implementation("com.applovin:applovin-sdk:13.7.1")
     // Required by the Pigeon-generated suspend host API.
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
 
     testImplementation("org.jetbrains.kotlin:kotlin-test-junit")
     testImplementation("junit:junit:4.13.2")
-}
-
-dependencyVerification {
-    metadata {
-        dependencies(
-            "com.applovin:applovin-sdk:13.6.4",
-            "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0",
-        )
-    }
-    // Warn on unverified dependencies; do not fail the build yet.
-    // Once SHA-256 hashes are collected for each artifact, add them here
-    // and switch to failOnError().
 }
