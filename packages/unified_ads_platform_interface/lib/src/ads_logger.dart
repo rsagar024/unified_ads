@@ -84,15 +84,15 @@ class AdsLogger {
   /// A logger that discards everything.
   static const silent = AdsLogger();
 
+  static AdsLogger _current = silent;
+  static bool _loggerExplicitlySet = false;
+
   /// The logger used by unified_ads and its adapters.
   ///
   /// In debug builds, defaults to `AdsLogger.console(level: warning)` so
   /// adapter errors are visible during development, unless the app has
   /// explicitly set a logger via [setLogger] or `UnifiedAds.logger = ...`.
   /// In release builds, defaults to `silent`.
-  static AdsLogger _current = silent;
-  static bool _loggerExplicitlySet = false;
-
   static AdsLogger get current {
     if (_loggerExplicitlySet) return _current;
     if (kDebugMode) {
@@ -100,6 +100,16 @@ class AdsLogger {
     }
     return _current;
   }
+
+  /// Replaces the active logger with [logger].
+  ///
+  /// Kept so code written against 1.1.0 (`AdsLogger.current = ...`) still
+  /// compiles; it forwards to [setLogger]. Removed in 2.0.0.
+  @Deprecated(
+    'Use AdsLogger.setLogger(logger) or UnifiedAds.logger = logger. '
+    'This setter will be removed in 2.0.0.',
+  )
+  static set current(AdsLogger logger) => setLogger(logger);
 
   /// Replaces the active logger with [logger].
   ///
