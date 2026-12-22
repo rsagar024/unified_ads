@@ -5,11 +5,10 @@
 // doc/getting_ids.md, "Testing without your own IDs"). These are test-only
 // credentials for CI verification and are NOT part of the example app's
 // default configuration (see lib/src/test_credentials.dart for placeholders).
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:unified_ads/unified_ads.dart';
-import 'package:unified_ads_example/main.dart';
 
 /// Google's public AdMob test App ID and ad units (Android). These always
 /// serve test ads and need no account. iOS equivalents exist but this test

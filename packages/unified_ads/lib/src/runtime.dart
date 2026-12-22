@@ -57,8 +57,8 @@ class AdsRuntime {
 
   /// Counter of swallowed exceptions per network, keyed by [AdNetwork].
   ///
-  /// Incremented every time [guardCall], [guardVoid], [guardSync], or
-  /// [safeCallback] catches an exception from an adapter. Apps can inspect
+  /// Incremented every time `guardCall`, `guardVoid`, `guardSync`, or
+  /// `safeCallback` catches an exception from an adapter. Apps can inspect
   /// this map to monitor adapter health and detect repeatedly failing
   /// adapters.
   final Map<AdNetwork, int> swallowedExceptions = {};
@@ -89,7 +89,7 @@ class AdsRuntime {
 
   /// Records a swallowed adapter exception and emits an [AdapterError] event.
   ///
-  /// Called by [guardCall], [guardVoid], [guardSync], and [safeCallback]
+  /// Called by `guardCall`, `guardVoid`, `guardSync`, and `safeCallback`
   /// when an adapter throws. Increments [swallowedExceptions] for [network]
   /// and emits an [AdapterError] event on the runtime event stream so apps
   /// can monitor adapter health.

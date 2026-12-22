@@ -183,8 +183,8 @@ final class BannerSized extends AdEvent {
 
 /// An adapter threw an exception that was swallowed by unified_ads.
 ///
-/// This event is emitted whenever [guardCall], [guardVoid], [guardSync], or
-/// [safeCallback] catches an exception from an adapter. Apps can subscribe
+/// This event is emitted whenever `guardCall`, `guardVoid`, `guardSync`, or
+/// `safeCallback` catches an exception from an adapter. Apps can subscribe
 /// to `UnifiedAds.events` and listen for this event to monitor adapter health
 /// and detect repeatedly failing adapters.
 final class AdapterError extends AdEvent {

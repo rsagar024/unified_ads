@@ -85,16 +85,19 @@ void main() {
 
   if (failures.isNotEmpty) {
     stderr.writeln(
-        'ERROR: Known demo/test ad IDs found in production source outside example/:');
+      'ERROR: Known demo/test ad IDs found in production source outside example/:',
+    );
     for (final f in failures) {
       stderr.writeln('  $f');
     }
     stderr.writeln(
-        '\nReplace them with YOUR_* placeholders (see example/lib/src/test_credentials.dart).');
+      '\nReplace them with YOUR_* placeholders (see example/lib/src/test_credentials.dart).',
+    );
     exitCode = 1;
   } else {
     stdout.writeln(
-        'OK: No demo/test ad IDs found in production source outside example/.');
+      'OK: No demo/test ad IDs found in production source outside example/.',
+    );
   }
 }
 
