@@ -4,10 +4,13 @@ version: 1.2.0
 homepage: https://github.com/rsagar024/unified_ads/tree/master/packages/unified_ads_startapp
 repository: https://github.com/rsagar024/unified_ads/tree/master/packages/unified_ads_startapp
 issue_tracker: https://github.com/rsagar024/unified_ads/issues
+documentation: https://github.com/rsagar024/unified_ads/blob/master/doc/setup/startapp.md
 topics:
   - ads
   - startapp
   - monetization
+  - advertising
+  - rewarded-ads
 
 environment:
   sdk: '>=3.13.0 <4.0.0'

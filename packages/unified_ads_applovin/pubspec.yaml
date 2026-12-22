@@ -4,10 +4,13 @@ version: 1.2.0
 homepage: https://github.com/rsagar024/unified_ads/tree/master/packages/unified_ads_applovin
 repository: https://github.com/rsagar024/unified_ads/tree/master/packages/unified_ads_applovin
 issue_tracker: https://github.com/rsagar024/unified_ads/issues
+documentation: https://github.com/rsagar024/unified_ads/blob/master/doc/setup/applovin.md
 topics:
   - ads
   - applovin
   - monetization
+  - mediation
+  - advertising
 
 environment:
   sdk: '>=3.13.0 <4.0.0'
