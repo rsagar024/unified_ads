@@ -32,8 +32,8 @@ Adding this package links **only** the Start.io SDK into your app.
 
 ```yaml
 dependencies:
-  unified_ads: ^1.1.0
-  unified_ads_startapp: ^1.1.0
+  unified_ads: ^1.2.0
+  unified_ads_startapp: ^1.2.0
 ```
 
 ### 2. Platform setup

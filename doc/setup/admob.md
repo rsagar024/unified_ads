@@ -21,8 +21,8 @@ notes; the quick-start page still says 16).
 
 ```yaml
 dependencies:
-  unified_ads: ^1.1.0
-  unified_ads_admob: ^1.1.0
+  unified_ads: ^1.2.0
+  unified_ads_admob: ^1.2.0
 ```
 
 The adapter registers itself. No other network's SDK is pulled in.

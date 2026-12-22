@@ -10,8 +10,8 @@
 
 ```yaml
 dependencies:
-  unified_ads: ^1.1.0
-  unified_ads_applovin: ^1.1.0
+  unified_ads: ^1.2.0
+  unified_ads_applovin: ^1.2.0
 ```
 
 ## Config

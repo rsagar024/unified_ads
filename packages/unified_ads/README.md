@@ -31,10 +31,10 @@ the networks you want, and only those SDKs are linked into your app.
 
 ```yaml
 dependencies:
-  unified_ads: ^1.1.0
+  unified_ads: ^1.2.0
   # add only the networks you want:
-  unified_ads_admob: ^1.1.0
-  unified_ads_unity: ^1.1.0
+  unified_ads_admob: ^1.2.0
+  unified_ads_unity: ^1.2.0
 ```
 
 | Adapter | Network |
@@ -156,9 +156,9 @@ Two rules to know up front:
 1. Add the core and the networks you want:
    ```yaml
    dependencies:
-     unified_ads: ^1.1.0
-     unified_ads_admob: ^1.1.0
-     unified_ads_unity: ^1.1.0
+     unified_ads: ^1.2.0
+     unified_ads_admob: ^1.2.0
+     unified_ads_unity: ^1.2.0
    ```
    Adapters register themselves (`dartPluginClass`); nothing else to wire up.
 2. Do each network's platform setup (manifest / Info.plist entries, SKAdNetwork IDs, privacy):

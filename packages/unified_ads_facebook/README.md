@@ -37,8 +37,8 @@ Facebook Audience Network (branded Meta Audience Network) adapter for
 
 ```yaml
 dependencies:
-  unified_ads: ^1.1.0
-  unified_ads_facebook: ^1.1.0
+  unified_ads: ^1.2.0
+  unified_ads_facebook: ^1.2.0
 ```
 
 ### 2. Platform setup

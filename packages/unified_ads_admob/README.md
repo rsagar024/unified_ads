@@ -41,8 +41,8 @@ Google Mobile Ads SDK and UMP into your app.
 
 ```yaml
 dependencies:
-  unified_ads: ^1.1.0
-  unified_ads_admob: ^1.1.0
+  unified_ads: ^1.2.0
+  unified_ads_admob: ^1.2.0
 ```
 
 ### 2. Platform setup

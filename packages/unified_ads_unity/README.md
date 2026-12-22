@@ -37,8 +37,8 @@ yet). The iOS names were checked against the 4.21.0 `.swiftinterface`.
 
 ```yaml
 dependencies:
-  unified_ads: ^1.1.0
-  unified_ads_unity: ^1.1.0
+  unified_ads: ^1.2.0
+  unified_ads_unity: ^1.2.0
 ```
 
 ### 2. Platform setup

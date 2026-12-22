@@ -22,7 +22,7 @@ The common platform interface for [`unified_ads`](https://pub.dev/packages/unifi
 
 ```yaml
 dependencies:
-  unified_ads_platform_interface: ^1.1.0   # only in an adapter package
+  unified_ads_platform_interface: ^1.2.0   # only in an adapter package
 ```
 
 ## 📖 For adapter authors

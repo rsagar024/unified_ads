@@ -34,8 +34,8 @@ and rewarded** ads. Adding this package links **only** the LevelPlay SDK into yo
 
 ```yaml
 dependencies:
-  unified_ads: ^1.1.0
-  unified_ads_ironsource: ^1.1.0
+  unified_ads: ^1.2.0
+  unified_ads_ironsource: ^1.2.0
 ```
 
 ### 2. Platform setup

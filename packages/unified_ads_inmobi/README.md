@@ -31,8 +31,8 @@ Adding this package links **only** the InMobi SDK into your app.
 
 ```yaml
 dependencies:
-  unified_ads: ^1.1.0
-  unified_ads_inmobi: ^1.1.0
+  unified_ads: ^1.2.0
+  unified_ads_inmobi: ^1.2.0
 ```
 
 ### 2. Platform setup
