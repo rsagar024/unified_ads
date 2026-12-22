@@ -1,3 +1,20 @@
+## 1.2.0
+
+* SDKs: GMA Next-Gen Android **1.6.0 → 1.7.0**, GoogleMobileAds iOS **13.11.0 → 13.13.0** (UMP unchanged: 4.0.0 /
+  3.1.0). No API change for this adapter.
+* **Privacy note:** GMA Android 1.7.0 and iOS 13.12.0+ collect coarse location **by default** when the app holds
+  location permission. The adapter keeps the SDK default; see the README.
+* New `AdmobConsentProvider(consentFormOwner: ...)`: an optional token. Once a token has been used for
+  `gather(forceForm: true)`, force-form calls with a different token, or none, are rejected on the native side.
+* iOS: GoogleMobileAds 13.12.0+ links `MarketplaceKit` (iOS 17.4+). A launch crash below iOS 17.4 has been reported
+  upstream for some dynamic-framework setups; test on an older iOS version before shipping.
+* Requires Dart >= 3.13.0 and Flutter >= 3.47.0 (was 3.12.2 / 3.44.0), the same floor as every `unified_ads` package.
+* Android: the Gradle script compiles again under AGP 9. `targetSdk` moved from `defaultConfig` (not available for library
+  modules) to `lint` / `testOptions`, and an invalid `dependencyVerification` block was removed; the SDK version stays
+  pinned exactly. Built with AGP 9.5.3 and Kotlin 2.5.0.
+* Pigeon bindings regenerated with pigeon 31.1.0 (no channel or API change).
+* README: the CI and iOS-simulator badges and claims were removed.
+
 ## 1.1.0
 
 * README restyled (✨ Features, 🚀 Getting Started, 📖 Usage, …), with usage for interstitial pacing and ad-free mode
