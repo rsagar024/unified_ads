@@ -270,10 +270,10 @@ abstract class BridgedAdNetworkAdapter extends AdNetworkAdapter {
       AdsLogger.current.warning('unknown native event $kind', network: network);
       return;
     }
-    final eventsController = _events;
-    if (eventsController == null) return;
+    // Release the handle even when nobody listens: a closed or failed ad must
+    // stop reporting isReady.
     if (event is AdClosed || event is AdFailedToShow) _loaded.remove(adId);
-    eventsController.add(event);
+    _events?.add(event);
   }
 
   AdError _error(PlatformException e, AdErrorCode fallback) => AdError(
