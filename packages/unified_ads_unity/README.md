@@ -1,7 +1,5 @@
 # unified_ads_unity 📱
 
-[![CI](https://github.com/rsagar024/unified_ads/actions/workflows/ci.yaml/badge.svg)](https://github.com/rsagar024/unified_ads/actions/workflows/ci.yaml)
-[![iOS simulator](https://github.com/rsagar024/unified_ads/actions/workflows/ios.yml/badge.svg)](https://github.com/rsagar024/unified_ads/actions/workflows/ios.yml)
 [![pub package](https://img.shields.io/pub/v/unified_ads_unity.svg)](https://pub.dev/packages/unified_ads_unity)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/rsagar024/unified_ads/blob/master/LICENSE)
 
@@ -193,7 +191,7 @@ cd example && flutter run           # the shared example app: enable Unity in Se
 ```
 
 Android verified on a physical device with Unity's sample Game ID: banner, rewarded load, interstitial load + show. iOS
-builds in CI and hasn't run on a physical device yet.
+hasn't run on a physical device yet.
 
 ---
 

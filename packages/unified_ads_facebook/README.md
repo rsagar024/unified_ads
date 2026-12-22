@@ -1,7 +1,5 @@
 # unified_ads_facebook 📱
 
-[![CI](https://github.com/rsagar024/unified_ads/actions/workflows/ci.yaml/badge.svg)](https://github.com/rsagar024/unified_ads/actions/workflows/ci.yaml)
-[![iOS simulator](https://github.com/rsagar024/unified_ads/actions/workflows/ios.yml/badge.svg)](https://github.com/rsagar024/unified_ads/actions/workflows/ios.yml)
 [![pub package](https://img.shields.io/pub/v/unified_ads_facebook.svg)](https://pub.dev/packages/unified_ads_facebook)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/rsagar024/unified_ads/blob/master/LICENSE)
 
@@ -234,8 +232,8 @@ cd example && flutter run           # the shared example app: enable Facebook in
 ```
 
 Android verified on a physical device with public test placements: init, banner (+ impression), interstitial load + show.
-Rewarded needs your own rewarded-format placement (no public one exists). iOS builds in CI and hasn't run on a physical
-device yet.
+Rewarded needs your own rewarded-format placement (no public one exists). iOS hasn't run on a physical device
+yet.
 
 ---
 

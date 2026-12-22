@@ -1,7 +1,5 @@
 # unified_ads_admob 📱
 
-[![CI](https://github.com/rsagar024/unified_ads/actions/workflows/ci.yaml/badge.svg)](https://github.com/rsagar024/unified_ads/actions/workflows/ci.yaml)
-[![iOS simulator](https://github.com/rsagar024/unified_ads/actions/workflows/ios.yml/badge.svg)](https://github.com/rsagar024/unified_ads/actions/workflows/ios.yml)
 [![pub package](https://img.shields.io/pub/v/unified_ads_admob.svg)](https://pub.dev/packages/unified_ads_admob)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/rsagar024/unified_ads/blob/master/LICENSE)
 
@@ -279,7 +277,7 @@ cd example && flutter run           # the shared example app: enable AdMob in Se
 ```
 
 Android verified on a physical device (all five formats load with test ads; banner rendered, interstitial shown). iOS
-builds in CI (`flutter build ios --no-codesign`) and hasn't run on a physical device yet. New adapters copy this
+hasn't run on a physical device yet. New adapters copy this
 package: see [`TEMPLATE.md`](https://github.com/rsagar024/unified_ads/blob/master/packages/unified_ads_admob/TEMPLATE.md).
 
 ---

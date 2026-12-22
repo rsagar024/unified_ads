@@ -1,7 +1,5 @@
 # unified_ads 📱
 
-[![CI](https://github.com/rsagar024/unified_ads/actions/workflows/ci.yaml/badge.svg)](https://github.com/rsagar024/unified_ads/actions/workflows/ci.yaml)
-[![iOS simulator](https://github.com/rsagar024/unified_ads/actions/workflows/ios.yml/badge.svg)](https://github.com/rsagar024/unified_ads/actions/workflows/ios.yml)
 [![pub package](https://img.shields.io/pub/v/unified_ads.svg)](https://pub.dev/packages/unified_ads)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/rsagar024/unified_ads/blob/master/LICENSE)
 
@@ -60,7 +58,7 @@ Everything about configuration, the API, every network's setup, consent, archite
 ## ✨ Features
 
 - 🧩 **Opt-in networks:** each network is its own package. Depend on `unified_ads_admob` + `unified_ads_unity` and *only*
-  those SDKs end up in your APK / IPA. CI checks this on every push: [`tool/verify_opt_in.sh`](https://github.com/rsagar024/unified_ads/blob/master/tool/verify_opt_in.sh)
+  those SDKs end up in your APK / IPA. To check it, run [`tool/verify_opt_in.sh`](https://github.com/rsagar024/unified_ads/blob/master/tool/verify_opt_in.sh)
   builds an app with AdMob + Unity + InMobi and fails if any other network's Gradle artifact or Swift package is resolved. See
   [Architecture → Opt-in linking](#opt-in-linking-how-excluded-sdks-never-reach-the-binary).
 - 🌊 **Waterfall fallback** with per-network timeouts, **preloading**, one `AdError` model, and unified events.
@@ -108,15 +106,15 @@ Everything about configuration, the API, every network's setup, consent, archite
 
 ## 🗂️ Feature matrix
 
-| Network | Banner | Interstitial | Rewarded | Rewarded interstitial | App open | Meta bidding ³ | Android | iOS | Package min (Android API / iOS) | Test mode | Device-verified (Android) |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| AdMob | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ opt-in | ✅ (GMA Next-Gen) | ⏳ CI | 24 / 13 | test devices | ✅ test ads serve (all 5 formats load; Next-Gen) |
-| AppLovin MAX | ✅ | ✅ | ✅ | — | ✅ | ✅ opt-in | ✅ | ⏳ CI | 24 / 13 | test devices | needs your SDK key |
-| Unity Ads | ✅ | ✅ | ✅ | — | — | — | ✅ | ⏳ CI | 24 / 13 | flag | ✅ test ads serve |
-| LevelPlay | ✅ | ✅ | ✅ | — | — | ✅ opt-in | ✅ | ⏳ CI | 24 / 13 | test suite only ² | initializes; fill needs your app key + networks |
-| InMobi | ✅ | ✅ | ✅ | — | — | — | ✅ | ⏳ CI | 24 / 13 | dashboard only ² | initializes; fill needs your placements |
-| Start.io | ✅ | ✅ | ✅ | — | — | — | ✅ | ⏳ CI | 24 / 13 | flag | ✅ test ads serve |
-| Facebook Audience Network ¹ | ✅ | ✅ | ✅ | — | — | n/a | ✅ | ⏳ CI | 24 / **15** | test devices | ✅ banner + interstitial test ads; rewarded needs your placement |
+| Network | Banner | Interstitial | Rewarded | Rewarded interstitial | App open | Meta bidding ³ | Android | Package min (Android API / iOS) | Test mode | Device-verified (Android) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| AdMob | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ opt-in | ✅ (GMA Next-Gen) | 24 / 13 | test devices | ✅ test ads serve (all 5 formats load; Next-Gen) |
+| AppLovin MAX | ✅ | ✅ | ✅ | — | ✅ | ✅ opt-in | ✅ | 24 / 13 | test devices | needs your SDK key |
+| Unity Ads | ✅ | ✅ | ✅ | — | — | — | ✅ | 24 / 13 | flag | ✅ test ads serve |
+| LevelPlay | ✅ | ✅ | ✅ | — | — | ✅ opt-in | ✅ | 24 / 13 | test suite only ² | initializes; fill needs your app key + networks |
+| InMobi | ✅ | ✅ | ✅ | — | — | — | ✅ | 24 / 13 | dashboard only ² | initializes; fill needs your placements |
+| Start.io | ✅ | ✅ | ✅ | — | — | — | ✅ | 24 / 13 | flag | ✅ test ads serve |
+| Facebook Audience Network ¹ | ✅ | ✅ | ✅ | — | — | n/a | ✅ | 24 / **15** | test devices | ✅ banner + interstitial test ads; rewarded needs your placement |
 
 ¹ Bidding-only: a direct load serves test ads but is not expected to fill in production; for revenue use
 [Meta bidding](#meta-facebook-bidding-through-mediation-opt-in).
@@ -129,8 +127,6 @@ app; the package detects it and forwards privacy. No Meta SDK is linked otherwis
 Column legend:
 
 - ✅ **Android:** compiled against the pinned SDK, with Kotlin and Dart unit tests.
-- ⏳ **CI (iOS):** Swift sources are built by the CI macOS job (`flutter build ios --no-codesign`, Swift Package
-  Manager only since 1.1.0). iOS hasn't run on a physical device yet.
 
 `RewardedInterstitialAd` and `AppOpenAd` use the same waterfall, cache, frequency caps and callbacks as the other formats.
 
@@ -944,7 +940,7 @@ dex and no merged manifest entries. R8 rules travel with each adapter (`consumer
 An excluded adapter means no package resolution, no download, no linker input and no linker warnings. Linker flags
 (`-ObjC` for InMobi and LevelPlay) live in the adapter's own manifest, never in core.
 
-**Verification (CI, every push):** `tool/verify_opt_in.sh` builds an AdMob + Unity + InMobi app and checks
+**Verification (manual):** `tool/verify_opt_in.sh` builds an AdMob + Unity + InMobi app and checks
 `./gradlew :app:dependencies --configuration releaseRuntimeClasspath` and `apkanalyzer dex packages` for any excluded
 group, and on iOS that `Package.resolved` contains only the opted-in vendor packages.
 
@@ -1090,8 +1086,8 @@ On iOS the Meta Swift packages pin Audience Network exactly: Google's (`6.22.000
 - **Re-verified 2026-10-28 (1.1.0)** against every vendor's current Android and iOS guide; the iOS names were checked
   against the shipped `.swiftinterface` / headers of Unity Ads, LevelPlay, InMobi, Start.io and Audience Network.
 - **Verification state:** Android code of every adapter is compiler-verified against the pinned SDKs; AdMob, Unity Ads,
-  Start.io and Facebook served test ads on a physical device. iOS is built and smoke-tested in CI on simulators; it
-  hasn't run on a physical device yet.
+  Start.io and Facebook served test ads on a physical device. The iOS adapters are
+  checked against the vendors' Swift headers and haven't run on a physical device yet.
 
 <a id="single-package-mode-alternative-android-only"></a>
 
@@ -1169,15 +1165,9 @@ dart run melos run build:example && dart run melos run test:kotlin
 dart run melos run verify:opt-in   # AdMob + Unity + InMobi app links only those SDKs
 dart run melos run test:tool       # tool/ tests (verify_ios_plist)
 dart run melos run verify:ios-plist  # example Info.plist + privacy manifest
-bash tool/ios_sim_smoke.sh all     # macOS: simulator build + ad smoke test (also: a network id)
 ```
 
-CI ([`.github/workflows/ci.yaml`](https://github.com/rsagar024/unified_ads/blob/master/.github/workflows/ci.yaml)) runs all of these, plus the iOS build (SPM), the iOS
-opt-in check, a publish dry-run per package, and pana. [`.github/workflows/ios.yml`](https://github.com/rsagar024/unified_ads/blob/master/.github/workflows/ios.yml) builds
-the example and a scratch app per adapter for the simulator on free GitHub macOS runners (no signing), runs
-`example/integration_test/ad_smoke_test.dart` against public test ads, and uploads screenshots and logs.
-
-**Releases:** merges to `master` run CI and iOS (nothing runs on PRs or `development`); after a green merge the maintainer publishes every
+**Releases:** the maintainer publishes every
 package whose version changed to pub.dev by hand ([guide](https://github.com/rsagar024/unified_ads/blob/master/doc/publishing.md)). Contributions: [CONTRIBUTING.md](https://github.com/rsagar024/unified_ads/blob/master/CONTRIBUTING.md).
 
 <a id="further-reading"></a>

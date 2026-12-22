@@ -1,7 +1,5 @@
 # unified_ads_ironsource 📱
 
-[![CI](https://github.com/rsagar024/unified_ads/actions/workflows/ci.yaml/badge.svg)](https://github.com/rsagar024/unified_ads/actions/workflows/ci.yaml)
-[![iOS simulator](https://github.com/rsagar024/unified_ads/actions/workflows/ios.yml/badge.svg)](https://github.com/rsagar024/unified_ads/actions/workflows/ios.yml)
 [![pub package](https://img.shields.io/pub/v/unified_ads_ironsource.svg)](https://pub.dev/packages/unified_ads_ironsource)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/rsagar024/unified_ads/blob/master/LICENSE)
 
@@ -221,7 +219,7 @@ cd example && flutter run           # the shared example app: enable LevelPlay i
 ```
 
 Android: the SDK initializes and requests round-trip on a device; LevelPlay's demo key returns no fill for this
-package, so serving needs your own app key and enabled networks. iOS builds in CI and hasn't run on a physical device yet.
+package, so serving needs your own app key and enabled networks. iOS hasn't run on a physical device yet.
 
 ---
 
