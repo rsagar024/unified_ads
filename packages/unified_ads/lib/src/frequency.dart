@@ -105,8 +105,7 @@ class SharedPreferencesFrequencyStore extends FrequencyStore {
     return _sharedPreferences ?? await SharedPreferences.getInstance();
   }
 
-  static String _showsKey(AdFormat format) =>
-      'unified_ads_freq_${format.id}';
+  static String _showsKey(AdFormat format) => 'unified_ads_freq_${format.id}';
 
   static String _actionCountKey() => 'unified_ads_freq_action_count';
 
@@ -117,10 +116,7 @@ class SharedPreferencesFrequencyStore extends FrequencyStore {
   Future<List<DateTime>> read(AdFormat format) async {
     final prefs = await _prefs();
     final strings = prefs.getStringList(_showsKey(format)) ?? <String>[];
-    return strings
-        .map(DateTime.tryParse)
-        .whereType<DateTime>()
-        .toList();
+    return strings.map(DateTime.tryParse).whereType<DateTime>().toList();
   }
 
   @override

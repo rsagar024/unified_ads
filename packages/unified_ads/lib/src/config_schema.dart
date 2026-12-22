@@ -97,8 +97,7 @@ const configMaxJsonStringLength = 1024;
 ///
 /// Throws [SchemaError] if the JSON is too deeply nested, has too many keys,
 /// or contains strings that are too long.
-void validateJsonStructure(Object? json,
-    {int depth = 0, List<int>? keyCount}) {
+void validateJsonStructure(Object? json, {int depth = 0, List<int>? keyCount}) {
   keyCount ??= [0];
 
   if (depth > configMaxJsonDepth) {
@@ -160,10 +159,7 @@ void validateExtras(Map<String, Object?> extras, String path) {
   }
   for (final MapEntry(key: key, value: value) in extras.entries) {
     if (key.isEmpty) {
-      throw SchemaError(
-        '$path.$key',
-        'extras keys must be non-empty strings',
-      );
+      throw SchemaError('$path.$key', 'extras keys must be non-empty strings');
     }
     _validateExtrasValue(value, '$path.$key');
   }
@@ -354,10 +350,7 @@ void _id(Map<String, Object?> json, String key, String p) {
     _opt<String>(value, 'ios', '$p.$key');
     return;
   }
-  throw SchemaError(
-    '$p.$key',
-    'expected a string or {"android": …, "ios": …}',
-  );
+  throw SchemaError('$p.$key', 'expected a string or {"android": …, "ios": …}');
 }
 
 List<String> _stringList(Map<String, Object?> json, String key, String p) {

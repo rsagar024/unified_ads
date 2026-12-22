@@ -122,10 +122,7 @@ class SettingsStore {
         '${adFree ? 'true' : 'false'}|${blockRewarded ? 'true' : 'false'}';
     final hmac = _computeHmac(hmacKey, message);
     await prefs.setString(_adFreeKey, adFree ? 'true' : 'false');
-    await prefs.setString(
-      _blockRewardedKey,
-      blockRewarded ? 'true' : 'false',
-    );
+    await prefs.setString(_blockRewardedKey, blockRewarded ? 'true' : 'false');
     await prefs.setString(_adFreeHmacKey, hmac);
   }
 

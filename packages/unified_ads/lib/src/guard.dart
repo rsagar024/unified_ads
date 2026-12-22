@@ -16,12 +16,7 @@ Future<AdResult<T>> guardCall<T>(
     }
     return result;
   } catch (e, st) {
-    AdsRuntime.instance.recordSwallowedException(
-      network,
-      operation,
-      e,
-      st,
-    );
+    AdsRuntime.instance.recordSwallowedException(network, operation, e, st);
     return AdFailure(AdError.fromException(e, network: network));
   }
 }
@@ -36,12 +31,7 @@ Future<void> guardVoid(
   try {
     await body();
   } catch (e, st) {
-    AdsRuntime.instance.recordSwallowedException(
-      network,
-      operation,
-      e,
-      st,
-    );
+    AdsRuntime.instance.recordSwallowedException(network, operation, e, st);
   }
 }
 
@@ -55,12 +45,7 @@ T guardSync<T>(
   try {
     return body();
   } catch (e, st) {
-    AdsRuntime.instance.recordSwallowedException(
-      network,
-      operation,
-      e,
-      st,
-    );
+    AdsRuntime.instance.recordSwallowedException(network, operation, e, st);
     return fallback;
   }
 }

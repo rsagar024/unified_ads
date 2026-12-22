@@ -6,13 +6,11 @@ import 'package:pigeon/pigeon.dart';
   PigeonOptions(
     dartOut: 'lib/src/messages.g.dart',
     dartOptions: DartOptions(),
-    kotlinOut:
-        'android/src/main/kotlin/dev/arovyx/plugin/unifiedads/applovin/Messages.g.kt',
+    kotlinOut: 'android/src/main/kotlin/dev/arovyx/plugin/unifiedads/applovin/Messages.g.kt',
     kotlinOptions: KotlinOptions(
       package: 'dev.arovyx.plugin.unifiedads.applovin',
     ),
-    swiftOut:
-        'ios/unified_ads_applovin/Sources/unified_ads_applovin/Messages.g.swift',
+    swiftOut: 'ios/unified_ads_applovin/Sources/unified_ads_applovin/Messages.g.swift',
     swiftOptions: SwiftOptions(),
     dartPackageName: 'unified_ads_applovin',
   ),

@@ -141,7 +141,9 @@ abstract class BridgedAdNetworkAdapter extends AdNetworkAdapter {
       await nativeDestroy(handle.id);
     } on PlatformException catch (e) {
       AdsLogger.current.debug(
-        'destroy failed: ${maskAdIds(e.message ?? '')}', network: network);
+        'destroy failed: ${maskAdIds(e.message ?? '')}',
+        network: network,
+      );
     }
   }
 
@@ -159,7 +161,8 @@ abstract class BridgedAdNetworkAdapter extends AdNetworkAdapter {
   }
 
   @override
-  Stream<AdEvent> get events => (_events ??= StreamController.broadcast()).stream;
+  Stream<AdEvent> get events =>
+      (_events ??= StreamController.broadcast()).stream;
 
   @override
   Future<void> dispose() async {
@@ -171,7 +174,9 @@ abstract class BridgedAdNetworkAdapter extends AdNetworkAdapter {
       await nativeDispose();
     } on PlatformException catch (e) {
       AdsLogger.current.debug(
-        'dispose failed: ${maskAdIds(e.message ?? '')}', network: network);
+        'dispose failed: ${maskAdIds(e.message ?? '')}',
+        network: network,
+      );
     }
   }
 

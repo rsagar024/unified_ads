@@ -36,6 +36,7 @@ class AdsRuntime {
   /// Emits the new value whenever [adFree] changes; closed and recreated on
   /// every init/dispose cycle.
   StreamController<bool> _adFreeChanges = StreamController.broadcast();
+
   /// Default frequency store: in-memory only. Caps and pacing are lost on
   /// app restart. For production, pass a persistent store (for example
   /// `SharedPreferencesFrequencyStore`) to `UnifiedAds.init`.
@@ -230,7 +231,8 @@ class AdsRuntime {
       lastInitResult = result;
       AdsLogger.current.info(
         'init: ready=${result.ready.map((n) => n.id).toList()}, '
-        'failed=${result.failed.length}, skipped=${result.skipped.length}');
+        'failed=${result.failed.length}, skipped=${result.skipped.length}',
+      );
       for (final MapEntry(key: network, value: error)
           in result.failed.entries) {
         AdsLogger.current.warning(

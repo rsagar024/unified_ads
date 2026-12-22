@@ -4,8 +4,10 @@ import 'full_screen_ad.dart';
 import 'guard.dart';
 
 /// Callback receiving a rewarded interstitial ad and the earned reward.
-typedef RewardedInterstitialCallback =
-    void Function(RewardedInterstitialAd ad, RewardItem reward);
+typedef RewardedInterstitialCallback = void Function(
+  RewardedInterstitialAd ad,
+  RewardItem reward,
+);
 
 /// A full-screen rewarded interstitial ad served through the waterfall.
 ///

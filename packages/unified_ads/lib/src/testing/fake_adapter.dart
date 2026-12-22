@@ -242,7 +242,8 @@ class FakeAdNetworkAdapter extends AdNetworkAdapter {
   Future<void> applyConsent(ConsentState state) async => consents.add(state);
 
   @override
-  Stream<AdEvent> get events => (_events ??= StreamController.broadcast()).stream;
+  Stream<AdEvent> get events =>
+      (_events ??= StreamController.broadcast()).stream;
 
   @override
   Future<void> dispose() async {

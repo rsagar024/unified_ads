@@ -16,8 +16,7 @@ import 'package:unified_ads_example/main.dart';
 /// runs on Android by default.
 const _admobTestAppId = 'ca-app-pub-3940256099942544~3347511713';
 const _admobBannerUnitId = 'ca-app-pub-3940256099942544/9214589741';
-const _admobInterstitialUnitId =
-    'ca-app-pub-3940256099942544/1033173712';
+const _admobInterstitialUnitId = 'ca-app-pub-3940256099942544/1033173712';
 const _admobRewardedUnitId = 'ca-app-pub-3940256099942544/5224354917';
 
 Future<void> _waitFor(
