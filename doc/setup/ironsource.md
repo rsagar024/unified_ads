@@ -124,9 +124,9 @@ Verification: `META_BIDDING=ironsource bash tool/verify_opt_in.sh android` check
   - iOS `ISFacebookAdapter`, from the 5.5.0 header.
 
   The metadata APIs were also checked: Android `LevelPlay.setMetaData` (9.6.1 AAR) and iOS
-  `LevelPlay.setMetaData(withKey:value:)`: the 9.7.0 `LevelPlay.h` declares `+setMetaDataWithKey:value:` with no
-  `NS_SWIFT_NAME`, and the SDK's own error message spells the Swift call this way (some Unity doc pages show
-  `setMetaDataWithKey`, which doesn't compile).
+  `LevelPlay.setMetaDataWithKey(_:value:)`: `LevelPlay.h` declares `+setMetaDataWithKey:value:` with no
+  `NS_SWIFT_NAME`. The 1.1.0 CI build rejected `setMetaData(withKey:value:)`; Google's `gma_mediation_ironsource`
+  plugin uses `setMetaDataWithKey`.
 - ⚠ **iOS: not yet compiled.**
-  - `LPMAdSize.banner()` and `createAdaptive()` are confirmed by the official demo.
-  - `large()`, `mediumRectangle()` and `leaderBoard()` are importer-derived.
+  - `LPMAdSize.createAdaptive()`, `createAdaptiveAdSize(withWidth:)` and `mediumRectangle()` are confirmed by the official demo.
+  - `banner()`, `large()` and `leaderBoard()` are importer-derived.

@@ -2,14 +2,16 @@ group = "dev.arovyx.plugin.unifiedads.admob"
 version = "1.0-SNAPSHOT"
 
 buildscript {
-    val kotlinVersion = "2.5.0"
+    val kotlinVersion = "2.3.20"
     repositories {
         google()
         mavenCentral()
     }
 
     dependencies {
-        classpath("com.android.tools.build:gradle:9.5.3")
+        // Keep at or below the AGP version of consuming apps: a newer one here
+        // fails their build with a ClassCastException.
+        classpath("com.android.tools.build:gradle:9.0.1")
         classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion")
     }
 }
