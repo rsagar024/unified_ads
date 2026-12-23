@@ -23,7 +23,7 @@ restarts, and an optional AdMob `consentFormOwner` token. Most apps need no chan
 `AdErrorCode` or `AdEvent` needs new cases, and `AdsLogger.current = ...` is deprecated. See
 [the migration guide](doc/migration/1.2.0-hardening.md). SDKs: GMA Next-Gen 1.7.0 / iOS 13.13.0 (now collects coarse
 location by default), AppLovin MAX 13.7.1, Unity Ads 4.22.0, LevelPlay 9.8.0, InMobi 11.6.0, Start.io Android 5.5.2,
-Audience Network Android 6.22.1; Android built with AGP 9.5.3 and Kotlin 2.5.0, Pigeon 31.1.0
+Audience Network Android 6.22.1; example app on AGP 9.5.3 and Kotlin 2.5.0, Pigeon 31.1.0
 ([SDK_STATUS.md §3.9](SDK_STATUS.md#39-re-verification-for-120-2026-12-22)). Every package now requires Dart >= 3.13.0
 and Flutter >= 3.47.0. The adapters' Android Gradle scripts compile again under AGP 9.
 

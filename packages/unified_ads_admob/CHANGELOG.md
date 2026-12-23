@@ -11,7 +11,7 @@
 * Requires Dart >= 3.13.0 and Flutter >= 3.47.0 (was 3.12.2 / 3.44.0), the same floor as every `unified_ads` package.
 * Android: the Gradle script compiles again under AGP 9. `targetSdk` moved from `defaultConfig` (not available for library
   modules) to `lint` / `testOptions`, and an invalid `dependencyVerification` block was removed; the SDK version stays
-  pinned exactly. Built with AGP 9.5.3 and Kotlin 2.5.0.
+  pinned exactly. Builds in apps on AGP 9.1.0 through 9.5.3.
 * Pigeon bindings regenerated with pigeon 31.1.0 (no channel or API change).
 * README: the CI and iOS-simulator badges and claims were removed.
 
