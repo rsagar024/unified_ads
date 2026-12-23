@@ -31,9 +31,9 @@ final class IronsourceBannerView: NSObject, FlutterPlatformView, LPMBannerAdView
     self.plugin = plugin
     super.init()
 
-    // Swift imports the 9.7.0 `LPMAdSize.h` factories (`bannerSize`,
-    // `largeSize`, `createAdaptiveAdSizeWithWidth:`, …) without the "Size"
-    // suffix; `banner()` and `createAdaptive()` are confirmed by the official demo.
+    // Swift drops the "Size" suffix of the `LPMAdSize.h` factories without
+    // arguments (`bannerSize` is `banner()`), but keeps it in
+    // `createAdaptiveAdSize(withWidth:)`, as in the official Swift demo.
     let adSize: LPMAdSize
     switch (params["size"] as? [String: Any])?["type"] as? String {
     case "largeBanner": adSize = LPMAdSize.large()
@@ -42,7 +42,7 @@ final class IronsourceBannerView: NSObject, FlutterPlatformView, LPMBannerAdView
     case "adaptiveAnchored", "adaptiveInline":
       // Width ≤ 0 makes the SDK use the screen width, as Android does.
       let width = ((params["size"] as? [String: Any])?["width"] as? NSNumber)?.doubleValue ?? 0
-      adSize = LPMAdSize.createAdaptive(withWidth: CGFloat(width)) ?? LPMAdSize.banner()
+      adSize = LPMAdSize.createAdaptiveAdSize(withWidth: CGFloat(width)) ?? LPMAdSize.banner()
     default: adSize = LPMAdSize.banner()
     }
     let config = LPMBannerAdViewConfigBuilder().set(adSize: adSize).build()

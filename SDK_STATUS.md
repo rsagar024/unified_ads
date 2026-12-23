@@ -39,7 +39,7 @@
   The app sets it on the Runner target in Xcode.
 - **Xcode floor:** AdMob iOS release notes for 13.4.0 say "minimum supported Xcode version 26.2", but the
   quick-start still says 16.0. Unity Ads needs Xcode 26.0.1+. ⚠ CI is planned for Xcode 26.2+ until verified.
-- **Kotlin:** GMA Next-Gen needs Kotlin 1.9+ and InMobi 11.1+ needs Kotlin 2.x. Our toolchain uses Kotlin 2.5.0 (since 1.2.0; 2.3.20 before) ✅.
+- **Kotlin:** GMA Next-Gen needs Kotlin 1.9+ and InMobi 11.1+ needs Kotlin 2.x. The example app uses Kotlin 2.5.0 (since 1.2.0; 2.3.20 before) ✅.
 - **SwiftPM (1.1.0, verified 2026-10-12):** every vendor ships an official Swift package, so every adapter is
   **SPM-only** and pins it exactly in its own `Package.swift`: AdMob 13.13.0 + UMP 3.1.0, Unity Ads 4.22.0, LevelPlay
   9.8.0, MAX 13.7.1, FAN 6.22.1, Start.io 4.15.0, InMobi 11.6.0 (pins as of 1.2.0; see §3.9). (In 1.0.x, Start.io, InMobi and
@@ -253,9 +253,9 @@ forward privacy. All are built for FAN 6.22.x, and all need iOS 15.
   - Ads: `LevelPlayInterstitialAd(adUnitId)`, `LevelPlayRewardedAd(adUnitId)`,
     `LevelPlayBannerAdView(context, adUnitId, config)` with `LevelPlayAdSize.BANNER / LARGE / MEDIUM_RECTANGLE /
     createAdaptiveAdSize(ctx)`. iOS (9.7.0 headers): `LPMAdSize` `bannerSize` / `largeSize` / `mediumRectangleSize` /
-    `leaderBoardSize` / `createAdaptiveAdSizeWithWidth:` (Swift `banner()`, `large()`, …, `createAdaptive(withWidth:)`),
-    `+[LevelPlay setMetaDataWithKey:value:]` (Swift `setMetaData(withKey:value:)`, as the SDK's own error message
-    spells it), `showAdWithViewController:placementName:` (`NS_SWIFT_NAME(showAd(viewController:placementName:))`).
+    `leaderBoardSize` / `createAdaptiveAdSizeWithWidth:` (Swift `banner()`, `large()`, …, `createAdaptiveAdSize(withWidth:)`),
+    `+[LevelPlay setMetaDataWithKey:value:]` (Swift `setMetaDataWithKey(_:value:)`; the 1.1.0 CI build rejected
+    `setMetaData(withKey:value:)`), `showAdWithViewController:placementName:` (`NS_SWIFT_NAME(showAd(viewController:placementName:))`).
   - **`-ObjC`:** required; LevelPlay's own Swift package comments it out ("should be added manually to the project")
     and the official SPM demo sets it on the app target. Source: https://docs.unity.com/en-us/grow/levelplay/sdk/android/banner-integration.md
 - **Credentials:** an App Key plus an ad-unit ID per format.
@@ -532,7 +532,10 @@ check (admob, unity, inmobi) passes. **iOS was not compiled in this pass** (Wind
 | Facebook (Meta) | Android 6.22.0 → **6.22.1**; iOS 6.22.1 unchanged; SPM URL now **`github.com/meta/FBAudienceNetwork`** | No | "Improved reliability, ad rendering, and performance." No signature changes. |
 | Start.io | Android 5.4.0 → **5.5.2**; iOS 4.15.0 unchanged | No | ⚠ **No vendor release notes found** (support.start.io 403); verified only from the AAR diff: `Ad.isTiedToAdm()` removed (unused), manifest adds an optional `android.hardware.wifi` feature, consumer rules moved from `-keep class com.startapp.**` to `-keepnames`. New deprecation warnings at compile time: `Mrec(Context, AdPreferences, BannerListener)`, `InitParams.setReturnAdsEnabled`, `StartAppSDK.disableSplash`, `isReady`. |
 | InMobi | Android 11.5.1 → **11.6.0**; iOS 11.5.0 → **11.6.0** | No | New in-app browser, OMSDK 1.6.10; no API, min-OS or manifest change. |
-| Toolchain | AGP 9.0.1 → **9.5.3**, Kotlin 2.3.20 → **2.5.0**, Gradle (example) 9.1.0 → **9.9.4** | Build files | The CROSS-06 `defaultConfig.targetSdk` (removed for libraries in AGP 9) and the CROSS-05 `dependencyVerification {}` block (not Gradle DSL) broke every adapter script; replaced by `lint`/`testOptions` `targetSdk = 36` and removed. KGP 2.5.0 is tested up to AGP 9.4.1 / Gradle 9.8.1 ([compatibility](https://kotlinlang.org/docs/gradle-configure-project.html)); the newer versions build here without errors. |
+| Toolchain (example app only) | AGP 9.0.1 → **9.5.3**, Kotlin 2.3.20 → **2.5.0**, Gradle 9.1.0 → **9.9.4** | Build files | The plugins' own `buildscript` stays on AGP 9.0.1 / Kotlin 2.3.20: with 9.5.3 there, apps on an older AGP (Flutter 3.47.8 creates them with 9.1.0) failed with a `ClassCastException`. The CROSS-06 `defaultConfig.targetSdk` (removed for libraries in AGP 9) and the CROSS-05 `dependencyVerification {}` block (not Gradle DSL) broke every adapter script; replaced by `lint`/`testOptions` `targetSdk = 36` and removed. KGP 2.5.0 is tested up to AGP 9.4.1 / Gradle 9.8.1 ([compatibility](https://kotlinlang.org/docs/gradle-configure-project.html)); the newer versions build here without errors. |
+
+LevelPlay iOS Swift names corrected on 2026-12-23: §3.8's `setMetaData(withKey:value:)` and `createAdaptive(withWidth:)`
+do not compile; the adapter now uses `setMetaDataWithKey(_:value:)` and `createAdaptiveAdSize(withWidth:)`.
 
 Still ⚠ for 1.2.0: the iOS compile of all adapters, the GMA iOS < 17.4 launch test, and R8 release smoke tests with
 Start.io and LevelPlay + Meta bidding.
