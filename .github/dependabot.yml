@@ -1,8 +1,9 @@
 version: 2
 updates:
-  # Gradle dependencies (ad SDKs and Android Gradle Plugin)
+  # Ad SDKs. The build files are in each plugin's android/ folder, not the root.
   - package-ecosystem: "gradle"
-    directory: "/"
+    directories:
+      - "/packages/*/android"
     schedule:
       interval: "weekly"
       day: "monday"
@@ -19,6 +20,12 @@ updates:
           - "com.applovin:*"
           - "com.startapp:*"
           - "com.inmobi.*"
+    # The plugins must not use a newer AGP / Kotlin than the apps that consume
+    # them (the build then fails with a ClassCastException), so raise these by hand.
+    ignore:
+      - dependency-name: "com.android.tools.build:gradle"
+      - dependency-name: "com.android.library"
+      - dependency-name: "org.jetbrains.kotlin:kotlin-gradle-plugin"
     open-pull-requests-limit: 10
 
   # GitHub Actions
@@ -32,7 +39,7 @@ updates:
       - "dependencies"
       - "ci"
 
-  # Dart/pub dependencies
+  # Dart/pub dependencies (the root workspace covers every package and example/)
   - package-ecosystem: "pub"
     directory: "/"
     schedule:
@@ -42,14 +49,3 @@ updates:
     labels:
       - "dependencies"
       - "dart"
-
-  # Example app dependencies
-  - package-ecosystem: "pub"
-    directory: "/example"
-    schedule:
-      interval: "weekly"
-      day: "monday"
-      time: "09:00"
-    labels:
-      - "dependencies"
-      - "example"
