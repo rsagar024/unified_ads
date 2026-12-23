@@ -1,7 +1,5 @@
 # unified_ads_facebook 📱
 
-[![CI](https://github.com/rsagar024/unified_ads/actions/workflows/ci.yaml/badge.svg)](https://github.com/rsagar024/unified_ads/actions/workflows/ci.yaml)
-[![iOS simulator](https://github.com/rsagar024/unified_ads/actions/workflows/ios.yml/badge.svg)](https://github.com/rsagar024/unified_ads/actions/workflows/ios.yml)
 [![pub package](https://img.shields.io/pub/v/unified_ads_facebook.svg)](https://pub.dev/packages/unified_ads_facebook)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/rsagar024/unified_ads/blob/master/LICENSE)
 
@@ -22,9 +20,9 @@ Facebook Audience Network (branded Meta Audience Network) adapter for
 
 | | Android | iOS |
 |---|---|---|
-| SDK | `com.facebook.android:audience-network-sdk:6.22.0` | `FBAudienceNetwork` 6.22.1 |
+| SDK | `com.facebook.android:audience-network-sdk:6.22.1` | `FBAudienceNetwork` 6.22.1 |
 | Minimum | minSdk 24 (package) | **iOS 15.0** (higher than the other adapters) |
-| Distribution | Gradle | Swift Package Manager (`github.com/facebook/FBAudienceNetwork`, dynamic xcframework) |
+| Distribution | Gradle | Swift Package Manager (`github.com/meta/FBAudienceNetwork`, dynamic xcframework) |
 
 > **Read this first.** Audience Network has been **bidding-only since 2021**. A direct integration like this one serves
 > **test ads** (test placements `IMG_16_9_APP_INSTALL#<placement id>` or registered test devices), but it is **not
@@ -39,8 +37,8 @@ Facebook Audience Network (branded Meta Audience Network) adapter for
 
 ```yaml
 dependencies:
-  unified_ads: ^1.1.0
-  unified_ads_facebook: ^1.1.0
+  unified_ads: ^1.2.0
+  unified_ads_facebook: ^1.2.0
 ```
 
 ### 2. Platform setup
@@ -234,8 +232,8 @@ cd example && flutter run           # the shared example app: enable Facebook in
 ```
 
 Android verified on a physical device with public test placements: init, banner (+ impression), interstitial load + show.
-Rewarded needs your own rewarded-format placement (no public one exists). iOS builds in CI and hasn't run on a physical
-device yet.
+Rewarded needs your own rewarded-format placement (no public one exists). iOS hasn't run on a physical device
+yet.
 
 ---
 

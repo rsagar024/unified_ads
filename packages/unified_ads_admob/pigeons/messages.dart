@@ -7,8 +7,7 @@ import 'package:pigeon/pigeon.dart';
   PigeonOptions(
     dartOut: 'lib/src/messages.g.dart',
     dartOptions: DartOptions(),
-    kotlinOut:
-        'android/src/main/kotlin/dev/arovyx/plugin/unifiedads/admob/Messages.g.kt',
+    kotlinOut: 'android/src/main/kotlin/dev/arovyx/plugin/unifiedads/admob/Messages.g.kt',
     kotlinOptions: KotlinOptions(package: 'dev.arovyx.plugin.unifiedads.admob'),
     swiftOut:
         'ios/unified_ads_admob/Sources/unified_ads_admob/Messages.g.swift',
@@ -82,11 +81,18 @@ class GatherRequest {
     required this.forceForm,
     required this.debugGeography,
     required this.testDeviceHashedIds,
+    this.consentFormOwner,
   });
 
   bool forceForm;
   DebugGeographyMessage? debugGeography;
   List<String> testDeviceHashedIds;
+
+  /// Optional token identifying the app's designated consent-form owner.
+  /// When set, `gather(forceForm: true)` only proceeds if this token matches
+  /// the one stored on the native side, preventing a rogue activity or
+  /// view-controller from triggering the consent form at an unexpected time.
+  String? consentFormOwner;
 }
 
 /// UMP status plus the IAB values UMP stored on the device.

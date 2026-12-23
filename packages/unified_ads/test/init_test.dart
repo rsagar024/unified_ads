@@ -109,7 +109,7 @@ void main() {
     expect(result.ready, {AdNetwork.admob});
     expect(
       result.skipped[AdNetwork.applovin]?.code,
-      AdErrorCode.configConflict,
+      AdErrorCode.policyViolation,
     );
   });
 
@@ -121,10 +121,8 @@ void main() {
       );
     final unity = FakeAdNetworkAdapter(AdNetwork.unity)
       ..initDelay = const Duration(seconds: 2);
-    final config = configFor([
-      AdNetwork.admob,
-      AdNetwork.unity,
-    ]).copyWith(initTimeout: const Duration(milliseconds: 50));
+    final config = configFor([AdNetwork.admob, AdNetwork.unity])
+        .copyWith(initTimeout: const Duration(milliseconds: 50));
 
     final result = await UnifiedAds.init(config, adapters: [admob, unity]);
 

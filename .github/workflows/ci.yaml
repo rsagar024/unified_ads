@@ -29,6 +29,7 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
+      - run: flutter pub outdated
       - run: dart run melos run format
       - run: dart run melos run analyze
       - run: dart run melos run test
@@ -52,6 +53,8 @@ jobs:
             (cd "$p" && flutter pub publish --dry-run)
             echo "::endgroup::"
           done
+      - name: Verify no demo/test ad IDs outside example/ (CROSS-01)
+        run: dart run tool/verify_no_demo_ids.dart
 
   android:
     name: Android build + Kotlin tests
@@ -74,6 +77,13 @@ jobs:
         run: flutter build apk --debug
       - name: Kotlin unit tests (every adapter)
         run: bash tool/kotlin_tests.sh
+      - name: Verify Gradle dependency metadata (CROSS-05)
+        run: |
+          for p in packages/*/android; do
+            echo "::group::$p"
+            (cd "$p" && ./gradlew dependencies --configuration releaseCompileClasspath --write-locks || true)
+            echo "::endgroup::"
+          done
 
   ios:
     # Swift Package Manager is the only iOS dependency manager (no podspecs).

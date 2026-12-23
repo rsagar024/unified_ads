@@ -1,7 +1,5 @@
 # unified_ads_inmobi 📱
 
-[![CI](https://github.com/rsagar024/unified_ads/actions/workflows/ci.yaml/badge.svg)](https://github.com/rsagar024/unified_ads/actions/workflows/ci.yaml)
-[![iOS simulator](https://github.com/rsagar024/unified_ads/actions/workflows/ios.yml/badge.svg)](https://github.com/rsagar024/unified_ads/actions/workflows/ios.yml)
 [![pub package](https://img.shields.io/pub/v/unified_ads_inmobi.svg)](https://pub.dev/packages/unified_ads_inmobi)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/rsagar024/unified_ads/blob/master/LICENSE)
 
@@ -23,7 +21,7 @@ Adding this package links **only** the InMobi SDK into your app.
 
 | | Android | iOS |
 |---|---|---|
-| SDK | `com.inmobi.monetization:inmobi-ads-kotlin:11.5.1` (the Java artifact `inmobi-ads` is abandoned) | `InMobiSDK` 11.5.0 |
+| SDK | `com.inmobi.monetization:inmobi-ads-kotlin:11.6.0` (the Java artifact `inmobi-ads` is abandoned) | `InMobiSDK` 11.6.0 |
 | Minimum | API 21 (package: 24); **Kotlin 2.x, AGP ≥ 8.9.3** | iOS 12, Xcode 15+ (package: 13) |
 | Distribution | Gradle (Maven Central) | Swift Package Manager (`InMobi/InMobiSDK-Swift-Package`, product `InMobiSDK`) |
 
@@ -33,8 +31,8 @@ Adding this package links **only** the InMobi SDK into your app.
 
 ```yaml
 dependencies:
-  unified_ads: ^1.1.0
-  unified_ads_inmobi: ^1.1.0
+  unified_ads: ^1.2.0
+  unified_ads_inmobi: ^1.2.0
 ```
 
 ### 2. Platform setup
@@ -186,7 +184,7 @@ cd example && flutter run           # the shared example app: enable InMobi in S
 ```
 
 Android: the SDK initializes and requests round-trip on a device; InMobi's sample placements return NO_FILL for this
-package, so serving needs your own placements (dashboard test mode). iOS builds in CI and hasn't run on a physical device yet.
+package, so serving needs your own placements (dashboard test mode). iOS hasn't run on a physical device yet.
 
 ---
 

@@ -1,7 +1,5 @@
 # unified_ads_platform_interface 📱
 
-[![CI](https://github.com/rsagar024/unified_ads/actions/workflows/ci.yaml/badge.svg)](https://github.com/rsagar024/unified_ads/actions/workflows/ci.yaml)
-[![iOS simulator](https://github.com/rsagar024/unified_ads/actions/workflows/ios.yml/badge.svg)](https://github.com/rsagar024/unified_ads/actions/workflows/ios.yml)
 [![pub package](https://img.shields.io/pub/v/unified_ads_platform_interface.svg)](https://pub.dev/packages/unified_ads_platform_interface)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/rsagar024/unified_ads/blob/master/LICENSE)
 
@@ -24,7 +22,7 @@ The common platform interface for [`unified_ads`](https://pub.dev/packages/unifi
 
 ```yaml
 dependencies:
-  unified_ads_platform_interface: ^1.1.0   # only in an adapter package
+  unified_ads_platform_interface: ^1.2.0   # only in an adapter package
 ```
 
 ## 📖 For adapter authors

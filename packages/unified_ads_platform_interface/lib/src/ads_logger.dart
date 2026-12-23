@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import 'ad_error.dart';
 import 'ad_network.dart';
 
 /// Log severity, from most to least verbose. [none] disables logging.
@@ -83,9 +84,30 @@ class AdsLogger {
   /// A logger that discards everything.
   static const silent = AdsLogger();
 
-  /// The logger used by unified_ads and its adapters. Set it through
-  /// `UnifiedAds.logger`.
-  static AdsLogger current = silent;
+  static AdsLogger _current = silent;
+
+  /// The logger used by unified_ads and its adapters. Silent by default;
+  /// replace it with [setLogger] or `UnifiedAds.logger = ...`.
+  static AdsLogger get current => _current;
+
+  /// Replaces the active logger with [logger].
+  ///
+  /// Kept so code written against 1.1.0 (`AdsLogger.current = ...`) still
+  /// compiles; it forwards to [setLogger]. Removed in 2.0.0.
+  @Deprecated(
+    'Use AdsLogger.setLogger(logger) or UnifiedAds.logger = logger. '
+    'This setter will be removed in 2.0.0.',
+  )
+  static set current(AdsLogger logger) => setLogger(logger);
+
+  /// Replaces the active logger with [logger].
+  ///
+  /// This is the only supported way to change the logger at runtime. It is
+  /// exposed publicly so apps can call `AdsLogger.setLogger(...)` or, more
+  /// idiomatically, `UnifiedAds.logger = ...`.
+  static void setLogger(AdsLogger logger) {
+    _current = logger;
+  }
 
   /// Minimum level that is forwarded.
   final AdsLogLevel level;
@@ -167,4 +189,23 @@ String maskId(String? id) {
   if (id == null || id.isEmpty) return '<none>';
   if (id.length <= 8) return '****';
   return '${id.substring(0, 4)}…${id.substring(id.length - 4)}';
+}
+
+/// Redacts ad-related identifiers from [message] so they are not leaked in
+/// logs. Currently redacts AdMob app IDs (`ca-app-pub-…~…`) and ad unit IDs
+/// (`ca-app-pub-…/…`) by applying [maskId] to each identifier found.
+String maskAdIds(String message) {
+  // Match ca-app-pub-<16 digits>~<10 digits> (app ID) and
+  // ca-app-pub-<16 digits>/<10 digits> (ad unit ID).
+  final adMobIdRegExp = RegExp(
+    r'ca-app-pub-\d{16}~?\d{10}|ca-app-pub-\d{16}/\d{10}',
+  );
+  return message.replaceAllMapped(adMobIdRegExp, (match) {
+    return maskId(match.group(0)!);
+  });
+}
+
+/// Returns a sanitized copy of [error] with ad IDs redacted from its message.
+AdError maskAdError(AdError error) {
+  return error.copyWith(message: maskAdIds(error.message));
 }

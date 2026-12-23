@@ -1,7 +1,5 @@
 # unified_ads_applovin 📱
 
-[![CI](https://github.com/rsagar024/unified_ads/actions/workflows/ci.yaml/badge.svg)](https://github.com/rsagar024/unified_ads/actions/workflows/ci.yaml)
-[![iOS simulator](https://github.com/rsagar024/unified_ads/actions/workflows/ios.yml/badge.svg)](https://github.com/rsagar024/unified_ads/actions/workflows/ios.yml)
 [![pub package](https://img.shields.io/pub/v/unified_ads_applovin.svg)](https://pub.dev/packages/unified_ads_applovin)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/rsagar024/unified_ads/blob/master/LICENSE)
 
@@ -24,7 +22,7 @@ app open** ads. Adding this package links **only** the AppLovin MAX SDK into you
 
 | | Android | iOS |
 |---|---|---|
-| SDK | `com.applovin:applovin-sdk:13.6.4` | `AppLovinSDK` 13.6.4 |
+| SDK | `com.applovin:applovin-sdk:13.7.1` | `AppLovinSDK` 13.7.1 |
 | Minimum | **API 24** (13.6.3+) | iOS 13 (SDK: 12) |
 | Distribution | Gradle (Maven Central) | Swift Package Manager (`AppLovin/AppLovin-MAX-Swift-Package`, product `AppLovinSDK`) |
 
@@ -34,8 +32,8 @@ app open** ads. Adding this package links **only** the AppLovin MAX SDK into you
 
 ```yaml
 dependencies:
-  unified_ads: ^1.1.0
-  unified_ads_applovin: ^1.1.0
+  unified_ads: ^1.2.0
+  unified_ads_applovin: ^1.2.0
 ```
 
 ### 2. Platform setup
@@ -216,7 +214,7 @@ cd example && flutter run           # the shared example app: enable AppLovin in
 ```
 
 Android compiles and runs on a device; there are no public MAX credentials, so serving needs your own SDK key and ad
-units. iOS builds in CI and hasn't run on a physical device yet.
+units. iOS hasn't run on a physical device yet.
 
 ---
 

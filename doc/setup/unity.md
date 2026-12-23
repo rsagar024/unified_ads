@@ -5,8 +5,8 @@
 
 | Platform | SDK (pinned) | Minimum |
 |---|---|---|
-| Android | `com.unity3d.ads:unity-ads:4.21.0` | API 19 (project: 24); compileSdk 33+ |
-| iOS | `UnityAds` 4.21.0 (Swift Package Manager: official `Unity-Technologies/Unity-Ads-Swift-Package`, product `UnityAds`) | iOS 13, **Xcode 26.0.1+** (since 4.18.0) |
+| Android | `com.unity3d.ads:unity-ads:4.22.0` | API 19 (project: 24); compileSdk 33+ |
+| iOS | `UnityAds` 4.22.0 (Swift Package Manager: official `Unity-Technologies/Unity-Ads-Swift-Package`, product `UnityAds`) | iOS 13, **Xcode 26.0.1+** (since 4.18.0) |
 
 Only the **4.19+ instance APIs** (`InterstitialAd`, `RewardedAd`, `BannerAd`) are used. The static API
 (`UnityAds.load/show`, `BannerView`) is deprecated and scheduled for removal in 5.0.0 (not released as of 2026-10-28).

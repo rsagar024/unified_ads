@@ -96,6 +96,16 @@ abstract final class AdConfigLoader {
         ),
       );
     }
+    try {
+      validateJsonStructure(decoded);
+    } on SchemaError catch (e) {
+      return AdFailure(
+        AdError(
+          code: AdErrorCode.invalidConfig,
+          message: '${e.path}: ${e.message}',
+        ),
+      );
+    }
     return fromJson(decoded, platform: platform);
   }
 
@@ -134,6 +144,8 @@ abstract final class AdConfigLoader {
       if (nc.testMode != null) 'testMode': nc.testMode,
       if (nc.enabledFormats != null)
         'enabledFormats': [for (final f in nc.enabledFormats!) f.id],
+      if (nc.requiredFormats != null)
+        'requiredFormats': [for (final f in nc.requiredFormats!) f.id],
       if (nc.testDeviceIds.isNotEmpty) 'testDeviceIds': nc.testDeviceIds,
       if (nc.extras.isNotEmpty) 'extras': nc.extras,
     };
@@ -255,8 +267,18 @@ class _Parser {
       appOpenAdUnitId: _id(value, 'appOpenAdUnitId', p),
       testMode: _opt<bool>(value, 'testMode', p),
       enabledFormats: formats,
+      requiredFormats: value.containsKey('requiredFormats')
+          ? {
+              for (final (i, id) in _stringList(
+                value,
+                'requiredFormats',
+                p,
+              ).indexed)
+                _format(id, '$p.requiredFormats[$i]'),
+            }
+          : null,
       testDeviceIds: _stringList(value, 'testDeviceIds', p),
-      extras: _opt<Map<String, Object?>>(value, 'extras', p) ?? const {},
+      extras: _parseExtras(value, p) ?? const {},
     );
   }
 
@@ -374,6 +396,16 @@ class _Parser {
     if (value == null) return null;
     if (value is! T) throw _ConfigException('$p.$key', 'expected $T');
     return value;
+  }
+
+  Map<String, Object?>? _parseExtras(Map<String, Object?> value, String p) {
+    final raw = value['extras'];
+    if (raw == null) return null;
+    if (raw is! Map<String, Object?>) {
+      throw _ConfigException('$p.extras', 'expected Map<String, Object?>');
+    }
+    NetworkConfig.validateExtras(raw, '$p.extras');
+    return Map<String, Object?>.from(raw);
   }
 
   AdNetwork _network(String id, String path) =>

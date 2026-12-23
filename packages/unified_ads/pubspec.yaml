@@ -1,9 +1,10 @@
 name: unified_ads
 description: "One unified Dart API for banner, interstitial and rewarded ads across AdMob, Unity, AppLovin MAX, LevelPlay, Facebook Audience Network, Start.io and InMobi."
-version: 1.1.0
+version: 1.2.0
 homepage: https://github.com/rsagar024/unified_ads/tree/master/packages/unified_ads
 repository: https://github.com/rsagar024/unified_ads/tree/master/packages/unified_ads
 issue_tracker: https://github.com/rsagar024/unified_ads/issues
+documentation: https://github.com/rsagar024/unified_ads/blob/master/README.md
 topics:
   - ads
   - admob
@@ -12,21 +13,23 @@ topics:
   - mediation
 
 environment:
-  sdk: ^3.12.2
-  flutter: '>=3.44.0'
+  sdk: '>=3.13.0 <4.0.0'
+  flutter: '>=3.47.0'
 
 resolution: workspace
 
 dependencies:
   flutter:
     sdk: flutter
-  unified_ads_platform_interface: ^1.1.0
-  yaml: ^3.1.3
+  shared_preferences: ^2.5.6
+  unified_ads_platform_interface: ^1.2.0
+  yaml: ^3.1.4
 
 dev_dependencies:
   flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
+  material_ui: 1.14.0
 
 flutter:
   plugin:

@@ -2,14 +2,14 @@ group = "dev.arovyx.plugin.unifiedads.ironsource"
 version = "1.0-SNAPSHOT"
 
 buildscript {
-    val kotlinVersion = "2.3.20"
+    val kotlinVersion = "2.5.0"
     repositories {
         google()
         mavenCentral()
     }
 
     dependencies {
-        classpath("com.android.tools.build:gradle:9.0.1")
+        classpath("com.android.tools.build:gradle:9.5.3")
         classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion")
     }
 }
@@ -50,7 +50,14 @@ android {
         consumerProguardFiles("consumer-rules.pro")
     }
 
+    // Libraries have no targetSdk of their own (AGP 9); these set it for
+    // lint and instrumented tests only. The app's targetSdk is what ships.
+    lint {
+        targetSdk = 36
+    }
+
     testOptions {
+        targetSdk = 36
         unitTests.all {
             it.testLogging {
                 events("passed", "skipped", "failed")
@@ -68,7 +75,7 @@ kotlin {
 dependencies {
     // The ONLY place the LevelPlay SDK is declared: apps that do not depend on
     // unified_ads_ironsource never resolve it (see ARCHITECTURE.md section 4.1).
-    implementation("com.unity3d.ads-mediation:mediation-sdk:9.7.0")
+    implementation("com.unity3d.ads-mediation:mediation-sdk:9.8.0")
     implementation("com.google.android.gms:play-services-appset:16.1.0")
     implementation("com.google.android.gms:play-services-ads-identifier:18.3.0")
     // Required by the Pigeon-generated suspend host API.

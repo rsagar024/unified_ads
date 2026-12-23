@@ -6,8 +6,7 @@ import 'package:pigeon/pigeon.dart';
   PigeonOptions(
     dartOut: 'lib/src/messages.g.dart',
     dartOptions: DartOptions(),
-    kotlinOut:
-        'android/src/main/kotlin/dev/arovyx/plugin/unifiedads/unity/Messages.g.kt',
+    kotlinOut: 'android/src/main/kotlin/dev/arovyx/plugin/unifiedads/unity/Messages.g.kt',
     kotlinOptions: KotlinOptions(package: 'dev.arovyx.plugin.unifiedads.unity'),
     swiftOut:
         'ios/unified_ads_unity/Sources/unified_ads_unity/Messages.g.swift',

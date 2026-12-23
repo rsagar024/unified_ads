@@ -28,11 +28,18 @@ class AdsRuntime {
   /// Result of the most recent init.
   InitResult? lastInitResult;
 
-  // Lives as long as the process; never closed by design.
-  // ignore: close_sinks
-  final StreamController<AdEvent> _events = StreamController.broadcast();
-  // ignore: close_sinks
-  final StreamController<bool> _adFreeChanges = StreamController.broadcast();
+  /// Events of every session; closed and recreated on every init/dispose
+  /// cycle so that stale subscribers cannot receive events from a disposed
+  /// session and the controllers are never leaked.
+  StreamController<AdEvent> _events = StreamController.broadcast();
+
+  /// Emits the new value whenever [adFree] changes; closed and recreated on
+  /// every init/dispose cycle.
+  StreamController<bool> _adFreeChanges = StreamController.broadcast();
+
+  /// Default frequency store: in-memory only. Caps and pacing are lost on
+  /// app restart. For production, pass a persistent store (for example
+  /// `SharedPreferencesFrequencyStore`) to `UnifiedAds.init`.
   FrequencyStore _defaultFrequencyStore = InMemoryFrequencyStore();
   FrequencyStore? _frequencyStore;
   AdsSession? _session;
@@ -47,6 +54,14 @@ class AdsRuntime {
   /// re-initialization.
   final ActionCounter actions = ActionCounter();
   Completer<void>? _lock;
+
+  /// Counter of swallowed exceptions per network, keyed by [AdNetwork].
+  ///
+  /// Incremented every time `guardCall`, `guardVoid`, `guardSync`, or
+  /// `safeCallback` catches an exception from an adapter. Apps can inspect
+  /// this map to monitor adapter health and detect repeatedly failing
+  /// adapters.
+  final Map<AdNetwork, int> swallowedExceptions = {};
 
   /// Events of every session; survives re-initialization.
   Stream<AdEvent> get events => _events.stream;
@@ -70,6 +85,39 @@ class AdsRuntime {
   bool isBlocked(AdFormat format) {
     if (!_adFree) return false;
     return !format.isRewarded || _blockRewarded;
+  }
+
+  /// Records a swallowed adapter exception and emits an [AdapterError] event.
+  ///
+  /// Called by `guardCall`, `guardVoid`, `guardSync`, and `safeCallback`
+  /// when an adapter throws. Increments [swallowedExceptions] for [network]
+  /// and emits an [AdapterError] event on the runtime event stream so apps
+  /// can monitor adapter health.
+  void recordSwallowedException(
+    AdNetwork network,
+    String operation,
+    Object error,
+    StackTrace stackTrace,
+  ) {
+    swallowedExceptions[network] = (swallowedExceptions[network] ?? 0) + 1;
+    _events.add(
+      AdapterError(
+        network: network,
+        adId: '',
+        format: AdFormat.banner,
+        error: AdError(
+          code: AdErrorCode.internal,
+          message: '$operation threw: ${maskAdIds(error.toString())}',
+          network: network,
+        ),
+      ),
+    );
+    AdsLogger.current.error(
+      '$operation threw',
+      network: network,
+      error: maskAdIds(error.toString()),
+      stackTrace: stackTrace,
+    );
   }
 
   /// Switches ads on or off for the whole app.
@@ -101,10 +149,31 @@ class AdsRuntime {
   /// No future is kept between calls: a long-lived future would schedule its
   /// continuations in the zone it was created in, which deadlocks callers
   /// running in another zone (for example `testWidgets`' fake-async zone).
+  ///
+  /// Re-entrant calls (for example `init()` called from within an adapter's
+  /// initialization callback) are rejected with a [StateError] instead of
+  /// blocking, to prevent self-deadlock: the outer call holds `_lock` and
+  /// won't release it until `action()` completes, but `action()` is waiting
+  /// for the inner `_serialized` call to release `_lock`.
   Future<T> _serialized<T>(Future<T> Function() action) async {
+    // Detect re-entrancy: if `_serialized` appears more than once in the
+    // stack trace, this call is nested inside a previous `_serialized`
+    // action. Awaiting another `_serialized` here would self-deadlock.
+    final trace = StackTrace.current.toString();
+    final first = trace.indexOf('_serialized');
+    final last = trace.lastIndexOf('_serialized');
+    if (first != -1 && first != last) {
+      throw StateError(
+        '_serialized called re-entrantly. Re-entrant init/dispose '
+        'is not allowed.',
+      );
+    }
+
+    // Wait for any in-progress serialized action from a concurrent caller.
     while (_lock != null) {
       await _lock!.future;
     }
+
     final lock = _lock = Completer<void>();
     try {
       return await action();
@@ -122,6 +191,10 @@ class AdsRuntime {
     FrequencyStore? frequencyStore,
   }) {
     return _serialized(() async {
+      // Freeze the adapter registry before any adapter is looked up, so no
+      // package can register a rogue adapter after initialization begins.
+      // Idempotent: re-init calls lock again (no-op when already locked).
+      AdapterRegistry.instance.lock();
       await _disposeSession();
       if (consent != null) this.consent = consent;
       startedAt ??= clock();
@@ -156,11 +229,14 @@ class AdsRuntime {
         _session = session;
       }
       lastInitResult = result;
-      AdsLogger.current.info('init: $result');
+      AdsLogger.current.info(
+        'init: ready=${result.ready.map((n) => n.id).toList()}, '
+        'failed=${result.failed.length}, skipped=${result.skipped.length}',
+      );
       for (final MapEntry(key: network, value: error)
           in result.failed.entries) {
         AdsLogger.current.warning(
-          'init failed: ${error.code.name} ${error.message}'
+          'init failed: ${error.code.name} ${maskAdIds(error.message)}'
           '${error.nativeCode == null ? '' : ' [${error.nativeCode}]'}',
           network: network,
         );
@@ -176,6 +252,10 @@ class AdsRuntime {
     final s = _session;
     _session = null;
     if (s != null) await s.dispose();
+    await _events.close();
+    await _adFreeChanges.close();
+    _events = StreamController.broadcast();
+    _adFreeChanges = StreamController.broadcast();
   }
 
   /// Stores [state] and forwards it to the current session's adapters.

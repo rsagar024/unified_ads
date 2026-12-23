@@ -115,9 +115,8 @@ void main() {
     test('a show the SDK never answers times out', () async {
       admob.showDelay = const Duration(milliseconds: 300);
       await UnifiedAds.init(
-        configFor([
-          AdNetwork.admob,
-        ]).copyWith(showTimeout: const Duration(milliseconds: 50)),
+        configFor([AdNetwork.admob])
+            .copyWith(showTimeout: const Duration(milliseconds: 50)),
         adapters: [admob],
       );
       final errors = <AdError>[];

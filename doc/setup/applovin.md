@@ -5,13 +5,13 @@
 
 | Platform | SDK (pinned) | Minimum |
 |---|---|---|
-| Android | `com.applovin:applovin-sdk:13.6.4` | **minSdk 24** (13.6.3+) |
-| iOS | `AppLovinSDK` 13.6.4 (Swift Package Manager: `AppLovin/AppLovin-MAX-Swift-Package`, product `AppLovinSDK`) | iOS 13 (SDK: 12) |
+| Android | `com.applovin:applovin-sdk:13.7.1` | **minSdk 24** (13.6.3+) |
+| iOS | `AppLovinSDK` 13.7.1 (Swift Package Manager: `AppLovin/AppLovin-MAX-Swift-Package`, product `AppLovinSDK`) | iOS 13 (SDK: 12) |
 
 ```yaml
 dependencies:
-  unified_ads: ^1.1.0
-  unified_ads_applovin: ^1.1.0
+  unified_ads: ^1.2.0
+  unified_ads_applovin: ^1.2.0
 ```
 
 ## Config

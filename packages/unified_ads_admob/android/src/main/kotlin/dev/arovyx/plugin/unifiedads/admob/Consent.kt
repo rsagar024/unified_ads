@@ -14,7 +14,11 @@ import kotlinx.coroutines.suspendCancellableCoroutine
 
 /** Google UMP consent flow plus the IAB values UMP stores on the device. */
 internal object Consent {
-    suspend fun gather(activity: Activity, request: GatherRequest): ConsentInfo {
+    suspend fun gather(activity: Activity, request: GatherRequest, consentFormOwner: String?): ConsentInfo {
+        // Only the designated consent-form owner may force-show the UMP form.
+        if (request.forceForm && consentFormOwner != null && request.consentFormOwner != consentFormOwner) {
+            throw Errors.of("consentFormOwnerMismatch", "consentFormOwner does not match the designated consent-form owner")
+        }
         val info = UserMessagingPlatform.getConsentInformation(activity)
         val params = ConsentRequestParameters.Builder().apply {
             val geography = request.debugGeography

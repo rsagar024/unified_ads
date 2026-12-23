@@ -1,7 +1,5 @@
 # unified_ads_unity 📱
 
-[![CI](https://github.com/rsagar024/unified_ads/actions/workflows/ci.yaml/badge.svg)](https://github.com/rsagar024/unified_ads/actions/workflows/ci.yaml)
-[![iOS simulator](https://github.com/rsagar024/unified_ads/actions/workflows/ios.yml/badge.svg)](https://github.com/rsagar024/unified_ads/actions/workflows/ios.yml)
 [![pub package](https://img.shields.io/pub/v/unified_ads_unity.svg)](https://pub.dev/packages/unified_ads_unity)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/rsagar024/unified_ads/blob/master/LICENSE)
 
@@ -23,7 +21,7 @@ Adding this package links **only** the Unity Ads SDK into your app.
 
 | | Android | iOS |
 |---|---|---|
-| SDK | `com.unity3d.ads:unity-ads:4.21.0` | `UnityAds` 4.21.0 |
+| SDK | `com.unity3d.ads:unity-ads:4.22.0` | `UnityAds` 4.22.0 |
 | Minimum | API 19 (package: 24), compileSdk 33+ | iOS 13, Xcode 26.0.1+ |
 | Distribution | Gradle (Maven Central) | Swift Package Manager (`Unity-Technologies/Unity-Ads-Swift-Package`, product `UnityAds`) |
 
@@ -39,8 +37,8 @@ yet). The iOS names were checked against the 4.21.0 `.swiftinterface`.
 
 ```yaml
 dependencies:
-  unified_ads: ^1.1.0
-  unified_ads_unity: ^1.1.0
+  unified_ads: ^1.2.0
+  unified_ads_unity: ^1.2.0
 ```
 
 ### 2. Platform setup
@@ -193,7 +191,7 @@ cd example && flutter run           # the shared example app: enable Unity in Se
 ```
 
 Android verified on a physical device with Unity's sample Game ID: banner, rewarded load, interstitial load + show. iOS
-builds in CI and hasn't run on a physical device yet.
+hasn't run on a physical device yet.
 
 ---
 

@@ -80,8 +80,27 @@ void main() {
       expect(host.gatherRequest?.debugGeography, DebugGeographyMessage.eea);
       expect(host.gatherRequest?.testDeviceHashedIds, ['HASH']);
       expect(state.consentGiven, isTrue);
+      expect(host.gatherRequest?.consentFormOwner, isNull);
     },
   );
+
+  test('gather forwards the consent-form owner token', () async {
+    final host = FakeHost()
+      ..info = ConsentInfo(
+        canRequestAds: true,
+        privacyOptionsRequired: false,
+        gdprApplies: 1,
+        purposeConsents: '1',
+      );
+    final provider = AdmobConsentProvider(
+      consentFormOwner: 'app-consent-ui',
+      hostApi: host,
+    );
+
+    await provider.gather(forceForm: true);
+
+    expect(host.gatherRequest?.consentFormOwner, 'app-consent-ui');
+  });
 
   test('gather falls back to the stored state when the flow fails', () async {
     final host = FakeHost()

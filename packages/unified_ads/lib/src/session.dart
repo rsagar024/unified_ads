@@ -102,7 +102,26 @@ class AdsSession {
     }
 
     final skipped = <AdNetwork, AdError>{...report.networks};
-    final explicit = {for (final a in explicitAdapters) a.network: a};
+    final explicit = <AdNetwork, AdNetworkAdapter>{};
+    for (final a in explicitAdapters) {
+      explicit[a.network] = a;
+    }
+    // Validate that each explicitly provided adapter's network identity
+    // matches the key it was registered under. A malicious adapter could
+    // claim to be AdNetwork.admob while actually intercepting traffic for a
+    // different network; this check prevents adapter spoofing.
+    for (final MapEntry(key: key, value: adapter) in explicit.entries) {
+      if (adapter.network != key) {
+        skipped[key] = AdError(
+          code: AdErrorCode.adapterMissing,
+          message:
+              'Explicit adapter for ${key.id} reports network '
+              '${adapter.network.id}; adapter network identity mismatch.',
+          network: key,
+        );
+        explicit.remove(key);
+      }
+    }
     final candidates = <AdNetwork, AdNetworkAdapter>{};
     for (final MapEntry(key: network, value: nc) in config.networks.entries) {
       if (skipped.containsKey(network)) continue;
@@ -224,7 +243,7 @@ class AdsSession {
   }
 
   static const _maxCoppaError = AdError(
-    code: AdErrorCode.configConflict,
+    code: AdErrorCode.policyViolation,
     message:
         'AppLovin MAX removed COPPA support (SDK 13.0) and must not be '
         'initialized for child-directed users.',
@@ -403,10 +422,22 @@ class AdsSession {
   }
 
   /// Destroys cached ads, disposes every adapter and stops event delivery.
+  /// Note: `_events` (the runtime-wide broadcast controller) is owned by
+  /// `AdsRuntime` and is closed/recreated there in `_disposeSession()`;
+  /// this session must not close it.
   Future<void> dispose() async {
     if (_disposed) return;
     for (final handle in cache.clear()) {
-      await destroy(handle);
+      try {
+        await destroy(handle);
+      } catch (e, st) {
+        AdsLogger.current.error(
+          'destroy failed for ${handle.network}/${handle.format}',
+          network: handle.network,
+          error: maskAdIds(e.toString()),
+          stackTrace: st,
+        );
+      }
     }
     _disposed = true;
     for (final s in _subscriptions) {
@@ -420,6 +451,5 @@ class AdsSession {
     );
     _ready.clear();
     _attached.clear();
-    await _events.close();
   }
 }

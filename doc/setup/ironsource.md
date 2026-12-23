@@ -5,8 +5,8 @@
 
 | Platform | SDK (pinned) | Minimum |
 |---|---|---|
-| Android | `com.unity3d.ads-mediation:mediation-sdk:9.7.0` (+ `play-services-appset` 16.1.0, `play-services-ads-identifier` 18.3.0: newer than the documented 16.0.0 / 18.1.0; `play-services-basement` comes transitively) | API 19 (project: 24) |
-| iOS | LevelPlay 9.7.0 (Swift Package Manager: `ironsource-mobile/LevelPlay-Swift-Package`, product `UnityMediationSDK`) | iOS 12 per the vendor (project: 13); Xcode 16+ (swift-tools 6.0); 9.6.1+ is needed for Xcode 27 |
+| Android | `com.unity3d.ads-mediation:mediation-sdk:9.8.0` (+ `play-services-appset` 16.1.0, `play-services-ads-identifier` 18.3.0: newer than the documented 16.0.0 / 18.1.0; `play-services-basement` comes transitively) | API 19 (project: 24) |
+| iOS | LevelPlay 9.8.0 (Swift Package Manager: `ironsource-mobile/LevelPlay-Swift-Package`, product `UnityMediationSDK`) | iOS 12 per the vendor (project: 13); Xcode 16+ (swift-tools 6.0); 9.6.1+ is needed for Xcode 27 |
 
 Only the **LevelPlay 9.x ad-unit APIs** are used. 9.0 removed every legacy `IronSource.*` API.
 
