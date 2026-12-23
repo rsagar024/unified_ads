@@ -1,3 +1,25 @@
+## 1.2.0
+
+* **Security hardening** (see the [1.2.0 migration note](https://github.com/rsagar024/unified_ads/blob/master/doc/migration/1.2.0-hardening.md)):
+  * `AdapterRegistry` locks once `UnifiedAds.init` runs. `register` / `unregister` then throw a `StateError`;
+    `clear()` (test-only) also resets the lock.
+  * `NetworkConfig.validateExtras` checks `extras`: JSON-safe values only, at most 16 entries per map or list, strings up
+    to 256 characters. `copyWith(extras: ...)` validates too.
+  * `AdsLogger.current` can no longer be replaced by assigning a field: use `AdsLogger.setLogger` or
+    `UnifiedAds.logger`. The old `AdsLogger.current = ...` setter still compiles but is **deprecated** and is removed in
+    2.0.0. The default logger stays silent.
+  * Ad IDs are masked in log output (`ca-a…3712`).
+  * `ConsentState` gains optional `signature` and `issuer` fields for tamper-evident consent.
+* `AdNetworkAdapter.events` closes on `dispose` and is re-created on the next init.
+* New `AdErrorCode.consentRequired` and `AdErrorCode.policyViolation`. **Migration:** an exhaustive `switch` over
+  `AdErrorCode` needs cases for them (or a wildcard).
+* New `AdapterError` event (a subtype of the sealed `AdEvent`) for adapter exceptions that unified_ads swallowed.
+  **Migration:** an exhaustive `switch` over `AdEvent` needs a case for it.
+* New `NetworkConfig.requiredFormats`: config validation fails unless the network has an ad-unit ID for at least one
+  of the listed formats.
+* Requires Dart >= 3.13.0 and Flutter >= 3.47.0 (was 3.12.2 / 3.44.0).
+* README: the CI and iOS-simulator badges were removed.
+
 ## 1.1.0
 
 * New `AdPacing` model and `AdConfig.pacing` (cooldown, show every N actions, initial delay per full-screen format).

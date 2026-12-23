@@ -5,7 +5,7 @@
 
 | Platform | SDK (pinned) | Minimum |
 |---|---|---|
-| Android | `com.startapp:inapp-sdk:5.4.0` | API 23 per AAR (project: 24) |
+| Android | `com.startapp:inapp-sdk:5.5.2` | API 23 per AAR (project: 24) |
 | iOS | `StartAppSDK` 4.15.0 (Swift Package Manager: official `StartApp-SDK/StartAppSDK-SwiftPackage`, product `StartApp`) | iOS 11 per its `Package.swift` (project: 13) |
 
 ## Config

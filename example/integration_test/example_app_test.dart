@@ -4,9 +4,9 @@
 // (Google demo units always fill) must pass.
 //
 //   flutter test integration_test/example_app_test.dart -d <device>
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:unified_ads/unified_ads.dart';
 import 'package:unified_ads_example/main.dart';

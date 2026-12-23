@@ -28,7 +28,7 @@ abstract class BridgedAdNetworkAdapter extends AdNetworkAdapter {
   /// Allows subclasses to call `super()`.
   BridgedAdNetworkAdapter();
 
-  final StreamController<AdEvent> _events = StreamController.broadcast();
+  StreamController<AdEvent>? _events;
   final Map<String, AdHandle> _loaded = {};
   bool _listening = false;
 
@@ -140,7 +140,10 @@ abstract class BridgedAdNetworkAdapter extends AdNetworkAdapter {
     try {
       await nativeDestroy(handle.id);
     } on PlatformException catch (e) {
-      AdsLogger.current.debug('destroy failed: ${e.message}', network: network);
+      AdsLogger.current.debug(
+        'destroy failed: ${maskAdIds(e.message ?? '')}',
+        network: network,
+      );
     }
   }
 
@@ -152,21 +155,28 @@ abstract class BridgedAdNetworkAdapter extends AdNetworkAdapter {
       AdsLogger.current.warning(
         'applyConsent failed',
         network: network,
-        error: e,
+        error: maskAdIds(e.message ?? ''),
       );
     }
   }
 
   @override
-  Stream<AdEvent> get events => _events.stream;
+  Stream<AdEvent> get events =>
+      (_events ??= StreamController.broadcast()).stream;
 
   @override
   Future<void> dispose() async {
+    _listening = false;
+    await _events?.close();
+    _events = null;
     _loaded.clear();
     try {
       await nativeDispose();
     } on PlatformException catch (e) {
-      AdsLogger.current.debug('dispose failed: ${e.message}', network: network);
+      AdsLogger.current.debug(
+        'dispose failed: ${maskAdIds(e.message ?? '')}',
+        network: network,
+      );
     }
   }
 
@@ -216,7 +226,7 @@ abstract class BridgedAdNetworkAdapter extends AdNetworkAdapter {
     }
     AdError error() => AdError(
       code: errorCodeFromName(errorCode, AdErrorCode.internal),
-      message: errorMessage ?? '${network.displayName} error',
+      message: maskAdIds(errorMessage ?? '${network.displayName} error'),
       network: network,
       nativeCode: nativeCode,
     );
@@ -260,13 +270,15 @@ abstract class BridgedAdNetworkAdapter extends AdNetworkAdapter {
       AdsLogger.current.warning('unknown native event $kind', network: network);
       return;
     }
+    // Release the handle even when nobody listens: a closed or failed ad must
+    // stop reporting isReady.
     if (event is AdClosed || event is AdFailedToShow) _loaded.remove(adId);
-    _events.add(event);
+    _events?.add(event);
   }
 
   AdError _error(PlatformException e, AdErrorCode fallback) => AdError(
     code: errorCodeFromName(e.code, fallback),
-    message: e.message ?? e.code,
+    message: maskAdIds(e.message ?? e.code),
     network: network,
     nativeCode: e.details?.toString(),
   );

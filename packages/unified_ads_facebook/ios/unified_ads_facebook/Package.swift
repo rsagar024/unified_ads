@@ -16,7 +16,7 @@ let package = Package(
   ],
   dependencies: [
     .package(name: "FlutterFramework", path: "../FlutterFramework"),
-    .package(url: "https://github.com/facebook/FBAudienceNetwork.git", exact: "6.22.1"),
+    .package(url: "https://github.com/meta/FBAudienceNetwork.git", exact: "6.22.1"),
   ],
   targets: [
     .target(

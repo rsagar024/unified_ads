@@ -145,7 +145,7 @@ depend on that adapter, the build never sees the file.
 2. The Flutter Gradle plugin (`dev.flutter.flutter-plugin-loader` in `settings.gradle.kts`) `include`s one Gradle
    subproject per listed plugin and adds `implementation(project(":<plugin>"))` to the app.
 3. `packages/unified_ads_admob/android/build.gradle.kts` is the **only** place with
-   `implementation("com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk:1.6.0")` (GMA Next-Gen).
+   `implementation("com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk:1.7.0")` (GMA Next-Gen).
 4. Core's `android/build.gradle.kts` has **no** ad-SDK dependency.
 
 Result: without `unified_ads_unity`, there is no `:unified_ads_unity` project, no `com.unity3d.ads` Maven resolution,
@@ -163,7 +163,7 @@ were removed in 1.1.0; see [`doc/migration/1.1.0-swift-package-manager.md`](doc/
 1. `flutter pub get` / `flutter build ios` generates `FlutterGeneratedPluginSwiftPackage`, which adds each plugin's
    `ios/<plugin>/Package.swift` as a local package **only** for plugins listed in `.flutter-plugins-dependencies`.
 2. `packages/unified_ads_admob/ios/unified_ads_admob/Package.swift` is the **only** manifest with
-   `.package(url: "https://github.com/googleads/swift-package-manager-google-mobile-ads", exact: "13.11.0")`. Every
+   `.package(url: "https://github.com/googleads/swift-package-manager-google-mobile-ads", exact: "13.13.0")`. Every
    adapter declares its vendor package (exact pin) only in its own manifest.
 3. Core's `Package.swift` depends only on `FlutterFramework`.
 

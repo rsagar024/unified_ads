@@ -45,6 +45,7 @@ class UnifiedAdsAdmobPlugin : FlutterPlugin, ActivityAware, AdmobHostApi, AdEven
     private var initialized = false
     private var testDeviceIds: List<String> = emptyList()
     private var coppa = false
+    private var consentFormOwner: String? = null
 
     internal val activity: Activity? get() = activityRef?.get()
 
@@ -169,7 +170,18 @@ class UnifiedAdsAdmobPlugin : FlutterPlugin, ActivityAware, AdmobHostApi, AdEven
 
     override suspend fun gatherConsent(request: GatherRequest): ConsentInfo {
         val current = activity ?: throw Errors.of("noActivity", "No foreground Activity for the consent form")
-        return Consent.gather(current, request)
+        // Restrict force-form to the designated consent-form owner: a rogue
+        // activity or compromised dependency cannot trigger the UMP form at an
+        // unexpected time. The owner token is stored on first use and verified
+        // on every subsequent force-form call.
+        if (request.forceForm && request.consentFormOwner != null) {
+            if (consentFormOwner == null) {
+                consentFormOwner = request.consentFormOwner
+            } else if (consentFormOwner != request.consentFormOwner) {
+                throw Errors.of("consentFormOwnerMismatch", "consentFormOwner does not match the designated consent-form owner; the UMP consent form can only be triggered by the app's consent UI")
+            }
+        }
+        return Consent.gather(current, request, consentFormOwner)
     }
 
     override suspend fun showPrivacyOptions() {

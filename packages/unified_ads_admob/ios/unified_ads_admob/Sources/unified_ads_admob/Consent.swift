@@ -5,9 +5,13 @@ import UserMessagingPlatform
 /// UMP requires every call on the main thread.
 enum Consent {
   @MainActor
-  static func gather(request: GatherRequest, from viewController: UIViewController) async throws
+  static func gather(request: GatherRequest, from viewController: UIViewController, consentFormOwner: String? = nil) async throws
     -> ConsentInfo
   {
+    // Only the designated consent-form owner may force-show the UMP form.
+    if request.forceForm, let owner = consentFormOwner, request.consentFormOwner != owner {
+      throw Errors.of("consentFormOwnerMismatch", "consentFormOwner does not match the designated consent-form owner")
+    }
     let parameters = RequestParameters()
     if request.debugGeography != nil || !request.testDeviceHashedIds.isEmpty {
       let debug = DebugSettings()

@@ -2,14 +2,14 @@ group = "dev.arovyx.plugin.unifiedads.unity"
 version = "1.0-SNAPSHOT"
 
 buildscript {
-    val kotlinVersion = "2.3.20"
+    val kotlinVersion = "2.5.0"
     repositories {
         google()
         mavenCentral()
     }
 
     dependencies {
-        classpath("com.android.tools.build:gradle:9.0.1")
+        classpath("com.android.tools.build:gradle:9.5.3")
         classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion")
     }
 }
@@ -50,7 +50,14 @@ android {
         consumerProguardFiles("consumer-rules.pro")
     }
 
+    // Libraries have no targetSdk of their own (AGP 9); these set it for
+    // lint and instrumented tests only. The app's targetSdk is what ships.
+    lint {
+        targetSdk = 36
+    }
+
     testOptions {
+        targetSdk = 36
         unitTests.all {
             it.testLogging {
                 events("passed", "skipped", "failed")
@@ -68,7 +75,7 @@ kotlin {
 dependencies {
     // The ONLY place the Unity Ads SDK is declared: apps that do not depend on
     // unified_ads_unity never resolve it (see ARCHITECTURE.md section 4.1).
-    implementation("com.unity3d.ads:unity-ads:4.21.0")
+    implementation("com.unity3d.ads:unity-ads:4.22.0")
     // Required by the Pigeon-generated suspend host API.
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
 

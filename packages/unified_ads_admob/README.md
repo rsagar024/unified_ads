@@ -1,7 +1,5 @@
 # unified_ads_admob 📱
 
-[![CI](https://github.com/rsagar024/unified_ads/actions/workflows/ci.yaml/badge.svg)](https://github.com/rsagar024/unified_ads/actions/workflows/ci.yaml)
-[![iOS simulator](https://github.com/rsagar024/unified_ads/actions/workflows/ios.yml/badge.svg)](https://github.com/rsagar024/unified_ads/actions/workflows/ios.yml)
 [![pub package](https://img.shields.io/pub/v/unified_ads_admob.svg)](https://pub.dev/packages/unified_ads_admob)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/rsagar024/unified_ads/blob/master/LICENSE)
 
@@ -29,7 +27,7 @@ Google Mobile Ads SDK and UMP into your app.
 
 | | Android | iOS |
 |---|---|---|
-| SDK | GMA Next-Gen `com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk:1.6.0`, UMP `user-messaging-platform:4.0.0` | `GoogleMobileAds` 13.11.0, `GoogleUserMessagingPlatform` 3.1.0 |
+| SDK | GMA Next-Gen `com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk:1.7.0`, UMP `user-messaging-platform:4.0.0` | `GoogleMobileAds` 13.13.0, `GoogleUserMessagingPlatform` 3.1.0 |
 | Minimum | API 24, compileSdk 35+ | iOS 13, Xcode 26.2+ |
 | Distribution | Gradle | Swift Package Manager (`googleads/swift-package-manager-google-mobile-ads`, `…-google-user-messaging-platform`) |
 
@@ -43,8 +41,8 @@ Google Mobile Ads SDK and UMP into your app.
 
 ```yaml
 dependencies:
-  unified_ads: ^1.1.0
-  unified_ads_admob: ^1.1.0
+  unified_ads: ^1.2.0
+  unified_ads_admob: ^1.2.0
 ```
 
 ### 2. Platform setup
@@ -220,6 +218,8 @@ You need: App ID per platform + one ad unit ID per format.
 - Offer "Privacy settings" when `await provider.isPrivacyOptionsRequired()`, calling `provider.showPrivacyOptions()`.
 - Testing: `AdmobConsentProvider(debugGeography: UmpDebugGeography.eea, testDeviceHashedIds: ['<hash>'])`.
 - `ccpaOptOut: true` sets `gad_rdp` (restricted data processing); `coppa: true` sets `AgeRestrictedTreatment.CHILD`.
+- Since GMA Android 1.7.0 / iOS 13.12.0 the SDK collects coarse location by default when the app holds location
+  permission. The adapter keeps that default; disclose it, or don't request the permission.
 
 ### Formats and test mode
 
@@ -277,7 +277,7 @@ cd example && flutter run           # the shared example app: enable AdMob in Se
 ```
 
 Android verified on a physical device (all five formats load with test ads; banner rendered, interstitial shown). iOS
-builds in CI (`flutter build ios --no-codesign`) and hasn't run on a physical device yet. New adapters copy this
+hasn't run on a physical device yet. New adapters copy this
 package: see [`TEMPLATE.md`](https://github.com/rsagar024/unified_ads/blob/master/packages/unified_ads_admob/TEMPLATE.md).
 
 ---

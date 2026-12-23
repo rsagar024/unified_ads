@@ -1,3 +1,25 @@
+## 1.2.0
+
+* **Security hardening and reliability fixes** (see the [1.2.0 migration note](https://github.com/rsagar024/unified_ads/blob/master/doc/migration/1.2.0-hardening.md)):
+  * Declarative config (`ads_config.json` / `pubspec.yaml`) is rejected beyond 8 levels of nesting, 200 keys in total or
+    1024-character strings, and `extras` is validated (16 entries, 256-character strings).
+  * Ad IDs are masked in every log path.
+  * `init` checks that each registered adapter reports the network it is registered for, and locks the adapter registry.
+  * Re-entrant `init` / `dispose` (for example from an event callback) fails with a `StateError` instead of deadlocking.
+  * The event streams survive `dispose` → `init` cycles (controllers are re-created, not left closed).
+  * An adapter exception that unified_ads swallows is now reported as an `AdapterError` event on `UnifiedAds.events`.
+  * `dispose` destroys every cached ad even when one adapter throws.
+  * iOS: a warning is logged when the native tracking helper is missing.
+* **New: `SharedPreferencesFrequencyStore`.** Pass it as `UnifiedAds.init(..., frequencyStore:
+  SharedPreferencesFrequencyStore())` to keep frequency caps, pacing and the action counter across app restarts. The
+  default store is still in-memory. `shared_preferences` is now a dependency of this package.
+* `UnifiedAds.logger = ...` goes through `AdsLogger.setLogger`. The default logger stays silent.
+* **Migration:** see `unified_ads_platform_interface` 1.2.0 for the new `AdErrorCode` values and the `AdapterError`
+  event, which can break an exhaustive `switch`.
+* Depends on `unified_ads_platform_interface` ^1.2.0 and `yaml` ^3.1.4.
+* README: the CI and iOS-simulator badges, the iOS "CI" column of the feature matrix and the CI paragraphs were removed;
+  SDK versions updated.
+
 ## 1.1.0
 
 * **New: interstitial pacing.** `AdConfig.pacing` takes an `AdPacing` per full-screen format: `minInterval`

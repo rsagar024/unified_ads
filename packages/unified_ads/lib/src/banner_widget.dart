@@ -9,8 +9,10 @@ import 'package:unified_ads_platform_interface/unified_ads_platform_interface.da
 import 'banner_ad.dart';
 
 /// Builds the platform view for a banner attempt.
-typedef BannerPlatformViewBuilder =
-    Widget Function(BuildContext context, BannerAttempt attempt);
+typedef BannerPlatformViewBuilder = Widget Function(
+  BuildContext context,
+  BannerAttempt attempt,
+);
 
 /// Displays a [BannerAd] and starts loading it when first laid out.
 ///

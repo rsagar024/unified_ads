@@ -14,6 +14,19 @@ This repository is a pub workspace. Each package is versioned and published on i
 | `unified_ads_startapp` | [packages/unified_ads_startapp/CHANGELOG.md](packages/unified_ads_startapp/CHANGELOG.md) |
 | `unified_ads_inmobi` | [packages/unified_ads_inmobi/CHANGELOG.md](packages/unified_ads_inmobi/CHANGELOG.md) |
 
+## 1.2.0
+
+A hardening and dependency release for all nine packages. Security and reliability fixes in the core and the platform
+interface: adapter registry locking, `extras` and config size limits, masked ad IDs in logs, re-entrancy and dispose
+fixes, and a new `AdapterError` event. Also new: `SharedPreferencesFrequencyStore` for caps and pacing that survive
+restarts, and an optional AdMob `consentFormOwner` token. Most apps need no changes; an exhaustive `switch` over
+`AdErrorCode` or `AdEvent` needs new cases, and `AdsLogger.current = ...` is deprecated. See
+[the migration guide](doc/migration/1.2.0-hardening.md). SDKs: GMA Next-Gen 1.7.0 / iOS 13.13.0 (now collects coarse
+location by default), AppLovin MAX 13.7.1, Unity Ads 4.22.0, LevelPlay 9.8.0, InMobi 11.6.0, Start.io Android 5.5.2,
+Audience Network Android 6.22.1; Android built with AGP 9.5.3 and Kotlin 2.5.0, Pigeon 31.1.0
+([SDK_STATUS.md §3.9](SDK_STATUS.md#39-re-verification-for-120-2026-12-22)). Every package now requires Dart >= 3.13.0
+and Flutter >= 3.47.0. The adapters' Android Gradle scripts compile again under AGP 9.
+
 ## 1.1.0
 
 iOS is Swift Package Manager only (see each package's changelog and

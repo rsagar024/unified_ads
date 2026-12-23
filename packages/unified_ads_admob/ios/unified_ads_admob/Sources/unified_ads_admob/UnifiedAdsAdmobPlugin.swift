@@ -15,6 +15,7 @@ public final class UnifiedAdsAdmobPlugin: NSObject, FlutterPlugin, AdmobHostApi 
   private var initialized = false
   private var testDeviceIds: [String] = []
   private var coppa = false
+  private var consentFormOwner: String? = nil
   private var pendingEvents: [AdEventMessage] = []
   private var draining = false
 
@@ -211,7 +212,18 @@ public final class UnifiedAdsAdmobPlugin: NSObject, FlutterPlugin, AdmobHostApi 
     guard let viewController = Self.topViewController() else {
       throw Errors.of("noActivity", "No view controller for the consent form")
     }
-    return try await Consent.gather(request: request, from: viewController)
+    // Restrict force-form to the designated consent-form owner: a rogue
+    // view-controller or compromised dependency cannot trigger the UMP form
+    // at an unexpected time. The owner token is stored on first use and
+    // verified on every subsequent force-form call.
+    if request.forceForm, let owner = request.consentFormOwner {
+      if consentFormOwner == nil {
+        consentFormOwner = owner
+      } else if consentFormOwner != owner {
+        throw Errors.of("consentFormOwnerMismatch", "consentFormOwner does not match the designated consent-form owner; the UMP consent form can only be triggered by the app's consent UI")
+      }
+    }
+    return try await Consent.gather(request: request, from: viewController, consentFormOwner: consentFormOwner)
   }
 
   @MainActor

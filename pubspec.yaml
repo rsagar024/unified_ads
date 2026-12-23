@@ -5,7 +5,8 @@ version: 1.0.0
 publish_to: none
 
 environment:
-  sdk: ^3.12.2
+  sdk: '>=3.13.0 <4.0.0'
+  flutter: '>=3.47.0'
 
 # Pub workspace: one resolution + one pubspec.lock for every package below.
 workspace:
@@ -24,8 +25,8 @@ dev_dependencies:
   args: ^2.7.0
   flutter_test:
     sdk: flutter
-  melos: ^8.10.0
-  xml: ^7.1.0
+  melos: ^8.11.1
+  xml: ^7.2.0
 
 # Melos >= 7 reads its configuration from here (melos.yaml is no longer used).
 melos:
@@ -36,7 +37,11 @@ melos:
       exec: flutter analyze --fatal-infos .
     test:
       description: Run unit/widget tests in packages that have a test/ folder.
-      exec: flutter test
+      # One package at a time: running all test processes in parallel can
+      # exhaust threads on Windows ("Could not start thread DartWorker").
+      exec:
+        command: flutter test
+        concurrency: 1
       packageFilters:
         dirExists: test
     format:

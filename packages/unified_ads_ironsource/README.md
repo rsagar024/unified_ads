@@ -1,7 +1,5 @@
 # unified_ads_ironsource 📱
 
-[![CI](https://github.com/rsagar024/unified_ads/actions/workflows/ci.yaml/badge.svg)](https://github.com/rsagar024/unified_ads/actions/workflows/ci.yaml)
-[![iOS simulator](https://github.com/rsagar024/unified_ads/actions/workflows/ios.yml/badge.svg)](https://github.com/rsagar024/unified_ads/actions/workflows/ios.yml)
 [![pub package](https://img.shields.io/pub/v/unified_ads_ironsource.svg)](https://pub.dev/packages/unified_ads_ironsource)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/rsagar024/unified_ads/blob/master/LICENSE)
 
@@ -22,7 +20,7 @@ and rewarded** ads. Adding this package links **only** the LevelPlay SDK into yo
 
 | | Android | iOS |
 |---|---|---|
-| SDK | `com.unity3d.ads-mediation:mediation-sdk:9.7.0` (+ `play-services-appset` 16.1.0, `play-services-ads-identifier` 18.3.0) | `IronSourceSDK` 9.7.0 |
+| SDK | `com.unity3d.ads-mediation:mediation-sdk:9.8.0` (+ `play-services-appset` 16.1.0, `play-services-ads-identifier` 18.3.0) | `IronSourceSDK` 9.8.0 |
 | Minimum | API 19 (package: 24) | iOS 12 per the vendor (package: 13); Xcode 16+ |
 | Distribution | Gradle (Maven Central) | Swift Package Manager (`ironsource-mobile/LevelPlay-Swift-Package`, product `UnityMediationSDK`) |
 
@@ -36,8 +34,8 @@ and rewarded** ads. Adding this package links **only** the LevelPlay SDK into yo
 
 ```yaml
 dependencies:
-  unified_ads: ^1.1.0
-  unified_ads_ironsource: ^1.1.0
+  unified_ads: ^1.2.0
+  unified_ads_ironsource: ^1.2.0
 ```
 
 ### 2. Platform setup
@@ -221,7 +219,7 @@ cd example && flutter run           # the shared example app: enable LevelPlay i
 ```
 
 Android: the SDK initializes and requests round-trip on a device; LevelPlay's demo key returns no fill for this
-package, so serving needs your own app key and enabled networks. iOS builds in CI and hasn't run on a physical device yet.
+package, so serving needs your own app key and enabled networks. iOS hasn't run on a physical device yet.
 
 ---
 

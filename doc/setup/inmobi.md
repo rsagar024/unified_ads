@@ -5,8 +5,8 @@
 
 | Platform | SDK (pinned) | Minimum |
 |---|---|---|
-| Android | `com.inmobi.monetization:inmobi-ads-kotlin:11.5.1` (the old Java artifact `inmobi-ads` is abandoned) | API 21 (project: 24); **Kotlin 2.x, AGP ≥ 8.9.3** |
-| iOS | `InMobiSDK` 11.5.0 (Swift Package Manager: official `InMobi/InMobiSDK-Swift-Package`, product `InMobiSDK`) | iOS 12, Xcode 15+ (project: 13) |
+| Android | `com.inmobi.monetization:inmobi-ads-kotlin:11.6.0` (the old Java artifact `inmobi-ads` is abandoned) | API 21 (project: 24); **Kotlin 2.x, AGP ≥ 8.9.3** |
+| iOS | `InMobiSDK` 11.6.0 (Swift Package Manager: official `InMobi/InMobiSDK-Swift-Package`, product `InMobiSDK`) | iOS 12, Xcode 15+ (project: 13) |
 
 ## Config
 

@@ -14,7 +14,7 @@ let package = Package(
   ],
   dependencies: [
     .package(name: "FlutterFramework", path: "../FlutterFramework"),
-    .package(url: "https://github.com/InMobi/InMobiSDK-Swift-Package.git", exact: "11.5.0"),
+    .package(url: "https://github.com/InMobi/InMobiSDK-Swift-Package.git", exact: "11.6.0"),
   ],
   targets: [
     .target(

@@ -8,7 +8,7 @@ artifacts still carry the Facebook name. In unified_ads it is `AdNetwork.faceboo
 
 | | Android | iOS |
 |---|---|---|
-| SDK | `com.facebook.android:audience-network-sdk:6.22.0` (latest on Maven) | `FBAudienceNetwork` 6.22.1 (Swift Package Manager: `github.com/facebook/FBAudienceNetwork`; rewarded / interstitial fixes) |
+| SDK | `com.facebook.android:audience-network-sdk:6.22.1` (latest on Maven) | `FBAudienceNetwork` 6.22.1 (Swift Package Manager: `github.com/meta/FBAudienceNetwork`; rewarded / interstitial fixes) |
 | Minimum OS | minSdk 24 (plugin-wide) | **iOS 15.0**: higher than the other adapters (iOS 13) |
 | Formats | banner, interstitial, rewarded | banner, interstitial, rewarded |
 
@@ -88,7 +88,7 @@ R8 rules ship inside the SDK AAR; the plugin adds a keep rule for its entry poin
 - **Deployment target 15.0** (FBAudienceNetwork 6.22). Set it on the Runner target in Xcode
   (`IPHONEOS_DEPLOYMENT_TARGET`).
 - **Swift Package Manager only** (since 1.1.0): the adapter's `Package.swift` pins
-  `https://github.com/facebook/FBAudienceNetwork` exact 6.22.1, product `FBAudienceNetwork`, which ships as a
+  `https://github.com/meta/FBAudienceNetwork` exact 6.22.1, product `FBAudienceNetwork`, which ships as a
   **dynamic** xcframework. Meta has said 6.22 is the last CocoaPods release, so later upgrades stay on SPM.
 - **SKAdNetwork:** add Meta's IDs `v9wttpbfk9.skadnetwork` and `n38lu8286q.skadnetwork` to `SKAdNetworkItems` in Info.plist.
 - **ATT:** request tracking authorization with `UnifiedAds.requestTrackingAuthorization()` before init. On iOS 15–16

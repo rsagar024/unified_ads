@@ -30,7 +30,11 @@ export 'src/banner_widget.dart'
         UnifiedBannerWidget,
         buildBannerPlatformView;
 export 'src/config_loader.dart' show AdConfigLoader;
-export 'src/frequency.dart' show FrequencyStore, InMemoryFrequencyStore;
+export 'src/frequency.dart'
+    show
+        FrequencyStore,
+        InMemoryFrequencyStore,
+        SharedPreferencesFrequencyStore;
 export 'src/full_screen_ad.dart' show AdCallback, AdErrorCallback, FullScreenAd;
 export 'src/init_result.dart' show InitResult;
 export 'src/interstitial_ad.dart' show InterstitialAd;
