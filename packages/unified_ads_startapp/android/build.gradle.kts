@@ -77,7 +77,7 @@ kotlin {
 dependencies {
     // The ONLY place the Start.io SDK is declared: apps that do not depend on
     // unified_ads_startapp never resolve it (see ARCHITECTURE.md section 4.1).
-    implementation("com.startapp:inapp-sdk:5.5.2")
+    implementation("com.startapp:inapp-sdk:6.0.0")
     // Required by the Pigeon-generated suspend host API.
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
 
